@@ -2626,5 +2626,75 @@ function abrirModalValeria() {
     lucide.createIcons();
     cargarDisponibilidadSheets();
   </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<button id="cbBtn" type="button" onclick="cbAbrir()" class="fixed bottom-24 right-4 z-30 bg-white border-2 border-aurora-hot text-aurora-wine text-xs font-extrabold rounded-full px-4 py-2.5 shadow-lg">💖 ¿Tienes o quieres cashback?</button>
+<div id="xModal" class="fixed inset-0 z-[55] hidden bg-aurora-ink/75 flex items-center justify-center p-3"><div class="bg-white rounded-3xl w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-3"><button type="button" onclick="xCerrar()" class="float-right font-bold text-stone-500">✕ Cerrar</button><div id="xBody" class="space-y-3 text-sm"></div></div></div>
+<script>
+const xEsc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const xBtn = (txt, fn, color = "bg-aurora-hot text-white") => `<button type="button" onclick="${fn}" class="${color} rounded-xl px-3 py-2 text-xs font-extrabold">${txt}</button>`;
+const xCampo = (id, ph, tipo = "text") => `<input id="${id}" type="${tipo}" placeholder="${ph}" class="w-full border border-rose-200 rounded-xl p-3">`;
+const xVer = html => { document.getElementById("xBody").innerHTML = html; document.getElementById("xModal").classList.remove("hidden"); };
+let cbSesion = null, cbDatos = null, xLista = [];
+function xCerrar() { document.getElementById("xModal").classList.add("hidden"); cbSesion = null; }
+async function xApi(body) {
+  try {
+    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!d.ok) showToast(d.error || "No se pudo completar");
+    return d.ok ? d : null;
+  } catch { showToast("Error de conexión"); return null; }
+}
+const xAdmin = (action, extra) => xApi({ action, usuario: adminUsuarioActivo, pin: adminPinActivo, pro: proActual, ...extra });
+
+// ----- Cliente: cashback -----
+function cbAbrir() {
+  xVer(`<h3 class="font-serif text-xl font-bold">Cashback con ${PROS[proActual]}</h3><p>Desde tu 2ª visita completada ganas el 2%.</p>${xCampo("cbTel", "Número a 10 dígitos", "tel")}${xCampo("cbClave", "Contraseña", "password")}${xBtn("Iniciar sesión", "cbEnviar('cbEntrar')")}<hr><p>¿Eres nueva? Escribe también tu nombre:</p>${xCampo("cbNombre", "Tu nombre")}${xBtn("Registrarme", "cbEnviar('cbRegistro')", "bg-aurora-blush text-aurora-wine")}`);
+}
+async function cbEnviar(action) {
+  const v = id => document.getElementById(id).value.trim();
+  if (action === "cbRegistro" && !v("cbNombre")) return showToast("Escribe tu nombre");
+  const s = { telefono: v("cbTel"), clave: v("cbClave"), pro: proActual };
+  const d = await xApi({ action, ...s, nombre: v("cbNombre") });
+  if (d) { cbSesion = s; cbDatos = d; cbPerfil(); }
+}
+function cbPerfil() {
+  const d = cbDatos;
+  xVer(`<h3 class="font-serif text-xl font-bold">Hola, ${xEsc(d.nombre)} 💖</h3><p class="text-3xl font-black text-emerald-600">$${d.saldo.toFixed(2)}</p><p>${d.ultima ? `Última visita: <b>${d.ultima}</b><br>Llevas <b class="text-red-600">${d.dias}</b> días sin visitarnos.` : "Aún no tienes visitas completadas."}</p>${xBtn("Reclamar cashback", "cbCatalogo()")}${d.tickets.map(t => `<div class="border-2 border-dashed border-aurora-hot rounded-2xl p-4 text-center"><b>🎟️ TICKET ${xEsc(t.folio)}</b><br>${xEsc(t.servicio)} · $${t.monto}<br>${xEsc(d.nombre)} · Con ${PROS[cbSesion.pro]}<br><small>Muestra este ticket a la encargada del local.</small></div>`).join("")}`);
+}
+function cbCatalogo() {
+  xVer(`<h3 class="font-bold">Tu saldo: $${cbDatos.saldo.toFixed(2)}</h3>${xBtn("← Volver", "cbPerfil()", "bg-stone-100")}${CONFIG.servicios.map(s => `<div class="flex justify-between items-center border-b py-2"><span>${xEsc(s.nombre || s.name || s.titulo || s.id)} · $${s.precio}</span>${cbDatos.saldo >= s.precio ? xBtn("Reclamar", `cbCanjear('${s.id}')`) : `<small class="text-stone-400">Faltan $${(s.precio - cbDatos.saldo).toFixed(2)}</small>`}</div>`).join("")}`);
+}
+async function cbCanjear(id) {
+  const d = await xApi({ action: "cbCanjear", ...cbSesion, id });
+  if (d) { cbDatos = d; cbPerfil(); }
+}
+
+// ----- Panel privado -----
+async function xClientas(action = "panelClientas", extra) {
+  const d = await xAdmin(action, extra);
+  if (!d) return;
+  xLista = d.clientas;
+  const tarjeta = (c, i) => `<div class="border border-rose-100 rounded-2xl p-3 space-y-1"><div class="flex justify-between"><b>${xEsc(c.nombre)}</b><span class="text-red-600 font-black">${c.dias} días</span></div><p class="text-xs">${c.visitas} visita(s) · Última: ${c.ultima} · Cashback $${c.saldo.toFixed(2)}</p>${c.dias >= 15 ? `<p class="text-xs font-bold text-amber-600">⏰ Ya toca recordatorio</p>` : ""}${xBtn("📲 " + c.tel, `xRecordar(${i})`, "bg-emerald-600 text-white")}${c.posible ? `<p class="text-xs">⚠️ Mismo nombre que ${c.posible} ${xBtn("Es la misma", `xUnir(${i})`, "bg-amber-100")}</p>` : ""}</div>`;
+  const grupo = f => xLista.map((c, i) => c.frecuente === f ? tarjeta(c, i) : "").join("") || "<p>Ninguna todavía.</p>";
+  xVer(`<h3 class="font-serif text-xl font-bold">Clientes frecuentes · ${PROS[proActual]}</h3>${grupo(true)}<h4 class="font-bold">Otras clientas</h4>${grupo(false)}<h4 class="font-bold">Tickets por entregar</h4>${d.canjes.map(t => `<div class="border rounded-xl p-3">${xEsc(t.folio)} · ${xEsc(t.nombre)} (${t.tel})<br>${xEsc(t.servicio)} · $${t.monto}<br>${xBtn("Entregado", `xClientas('resolverCanje',{folio:'${xEsc(t.folio)}',estado:'Entregado'})`)} ${xBtn("Rechazar", `xClientas('resolverCanje',{folio:'${xEsc(t.folio)}',estado:'Rechazado'})`, "bg-stone-100")}</div>`).join("") || "<p>Sin tickets.</p>"}`);
+}
+function xUnir(i) { const c = xLista[i]; xClientas("unirClienta", { principal: c.tel, otro: c.posible }); }
+function xRecordar(i) {
+  const c = xLista[i];
+  const msg = `¡Hola, hermosa ${c.nombre}! 💖 Soy ${PROS[proActual]}, de Aurora Beauty Bar. Te recuerdo que llevas ${c.dias} días sin visitarnos. Date un ratito para ti, te lo mereces. ¡Ven a ponerte más chula! Te espero ✨\nAgenda aquí: https://auroracitas.github.io/Agenda/`;
+  window.open(`https://wa.me/52${c.tel}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+async function xPDF() {
+  const d = await xAdmin("exportar");
+  if (!d) return;
+  const doc = new jspdf.jsPDF({ orientation: "landscape" });
+  doc.text(`Aurora Beauty Bar - Citas de ${PROS[proActual]}`, 14, 14);
+  doc.autoTable({ startY: 20, styles: { fontSize: 8 }, head: [["Folio", "Fecha", "Hora", "Clienta", "Teléfono", "Servicios", "Total", "Estado"]],
+    body: d.filas.map(f => f.map(v => String(v).replace(/[^\x20-\xFF]/g, ""))) });
+  doc.save(`Citas_${PROS[proActual]}.pdf`);
+}
+document.getElementById("valeriaDashboardView").insertAdjacentHTML("afterbegin", `<div class="flex gap-2 p-3 shrink-0">${xBtn("💖 Clientes frecuentes", "xClientas()")}${xBtn("📥 Descargar PDF", "xPDF()", "bg-aurora-blush text-aurora-wine")}</div>`);
+</script>
 </body>
 </html>
