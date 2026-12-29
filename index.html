@@ -450,7 +450,7 @@
           </div>
 
           <div class="grid grid-cols-1 gap-2.5">
-            <button type="button" id="btnConfirmarCita" onclick="confirmarYAgendarCita()"
+            <button type="button" id="btnConfirmarCita" onclick="abrirModalAnticipo()"
               class="w-full bg-aurora-wa hover:bg-green-700 disabled:opacity-60 text-white font-extrabold text-xs py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Confirmar cita y enviar a WhatsApp</span>
@@ -852,7 +852,32 @@
     Notificación
   </div>
 
-  <script>
+  <div id="modalAnticipo" style="z-index:45" role="dialog" aria-modal="true" aria-label="Datos para tu anticipo" class="hidden fixed inset-0 z-[60] bg-black/60 overflow-y-auto p-4">
+    <div class="bg-white rounded-3xl max-w-sm mx-auto my-6 p-5 space-y-3 shadow-2xl text-sm text-aurora-ink">
+      <h3 class="font-serif text-xl font-bold text-center">Datos para tu anticipo</h3>
+      <div class="bg-aurora-blush rounded-2xl p-3 space-y-2">
+      <p>🏦 <span class="text-stone-500">Banco:</span> <strong>NU Banco</strong></p>
+      <p>👤 <span class="text-stone-500">Titular:</span> <strong>Valeria Fuentes</strong></p>
+      <div class="flex items-center justify-between gap-2">
+        <p><span class="text-stone-500">💳 CLABE:</span> <strong class="price-num">638180010198390412</strong></p>
+        <button type="button" onclick="copiarDato('638180010198390412')" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold shrink-0">Copiar</button>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <p><span class="text-stone-500">💳 Tarjeta:</span> <strong class="price-num">5101250312517798</strong></p>
+        <button type="button" onclick="copiarDato('5101250312517798')" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold shrink-0">Copiar</button>
+      </div>
+      </div>
+      <div class="bg-amber-100 border-2 border-red-500 rounded-2xl p-3 text-center">
+        <p class="text-base font-extrabold text-red-700">⏳ IMPORTANTE</p>
+        <p class="text-sm font-extrabold leading-relaxed">Tu horario se apartará por un máximo de 2 horas para recibir tu anticipo. Pasado ese tiempo, quedará disponible para otra clienta. Se dará prioridad a quien confirme primero con su anticipo.</p>
+      </div>
+      <p class="font-bold text-center">📸 Envíanos tu comprobante para confirmar tu cita.</p>
+      <button type="button" onclick="cerrarModalAnticipo(); confirmarYAgendarCita()" class="w-full bg-aurora-wa text-white font-extrabold text-xs py-3.5 rounded-2xl">Entendido, apartar y enviar a WhatsApp</button>
+      <button type="button" onclick="cerrarModalAnticipo()" class="w-full text-stone-500 font-bold text-xs py-2">Regresar</button>
+    </div>
+  </div>
+
+<script>
     // =========================================================
     // CONEXIÓN REAL A GOOGLE SHEETS + ZONA HORARIA VERACRUZ
     // =========================================================
@@ -1585,6 +1610,26 @@
         return false;
       }
       return true;
+    }
+
+    function abrirModalAnticipo() {
+      if (!validarFormularioCita()) return;
+      document.getElementById("modalAnticipo").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarModalAnticipo() {
+      document.getElementById("modalAnticipo").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    async function copiarDato(valor) {
+      try {
+        await navigator.clipboard.writeText(valor);
+        showToast("✓ Copiado");
+      } catch {
+        showToast("No se pudo copiar, mantén presionado el número");
+      }
     }
 
     async function confirmarYAgendarCita() {
