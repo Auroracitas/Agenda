@@ -149,7 +149,8 @@
   </div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm">
+  <div id="proModal" class="fixed inset-0 z-[60] bg-aurora-ink/75 backdrop-blur-sm flex items-center justify-center p-4"><div class="bg-white rounded-3xl p-6 w-full max-w-sm space-y-3 text-center shadow-2xl"><h3 class="font-serif text-2xl font-bold text-aurora-ink">¿Con quién haces tus servicios?</h3><button type="button" onclick="elegirPro('valeria')" class="w-full rounded-2xl border border-rose-200 p-4 hover:border-aurora-hot hover:bg-aurora-blush transition"><span class="block text-base font-extrabold text-aurora-wine">Valeria</span><span class="block text-xs text-stone-500">Ver catálogo completo</span></button><button type="button" onclick="elegirPro('eva')" class="w-full rounded-2xl border border-rose-200 p-4 hover:border-aurora-hot hover:bg-aurora-blush transition"><span class="block text-base font-extrabold text-aurora-wine">Eva</span><span class="block text-xs text-stone-500">Uñas y pies</span></button></div></div>
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
       <a href="#inicio" class="flex items-center gap-2.5 min-w-0">
         <div class="h-11 w-auto max-w-[140px] rounded-xl overflow-hidden shrink-0 flex items-center">
@@ -170,7 +171,8 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" onclick="abrirModalValeria()" title="Modo Valeria (Panel privado)"
+        <button type="button" id="btnCambiarPro" onclick="abrirSelectorPro()" class="px-3 py-2 rounded-full border border-rose-200 text-xs font-extrabold text-aurora-wine">Con quién ▾</button>
+<button type="button" onclick="abrirModalValeria()" title="Modo Valeria (Panel privado)"
           class="p-2.5 rounded-full bg-aurora-cream hover:bg-aurora-petal text-stone-500 hover:text-aurora-wine border border-rose-100 transition">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
@@ -450,13 +452,11 @@
           </div>
 
           <div class="grid grid-cols-1 gap-2.5">
-            <button type="button" id="btnConfirmarCita" onclick="abrirModalAnticipo()"
+            <button type="button" id="btnConfirmarCita" onclick="confirmarYAgendarCita()"
               class="w-full bg-aurora-wa hover:bg-green-700 disabled:opacity-60 text-white font-extrabold text-xs py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Confirmar cita y enviar a WhatsApp</span>
             </button>
-
-            <p role="note" class="bg-amber-50 border-2 border-aurora-hot rounded-2xl p-3 text-sm font-extrabold text-aurora-ink text-center">⚠️ Antes de confirmar necesitas dar tu anticipo.</p>
 
             <!-- Caja de recordatorio al celular (siempre disponible y resaltada tras agendar) -->
             <div id="reminderBox" class="bg-aurora-blush border border-rose-200 rounded-2xl p-3 space-y-2">
@@ -852,32 +852,7 @@
     Notificación
   </div>
 
-  <div id="modalAnticipo" style="z-index:45" role="dialog" aria-modal="true" aria-label="Datos para tu anticipo" class="hidden fixed inset-0 z-[60] bg-black/60 overflow-y-auto p-4">
-    <div class="bg-white rounded-3xl max-w-sm mx-auto my-6 p-5 space-y-3 shadow-2xl text-sm text-aurora-ink">
-      <h3 class="font-serif text-xl font-bold text-center">Datos para tu anticipo</h3>
-      <div class="bg-aurora-blush rounded-2xl p-3 space-y-2">
-      <p>🏦 <span class="text-stone-500">Banco:</span> <strong>NU Banco</strong></p>
-      <p>👤 <span class="text-stone-500">Titular:</span> <strong>Valeria Fuentes</strong></p>
-      <div class="flex items-center justify-between gap-2">
-        <p><span class="text-stone-500">💳 CLABE:</span> <strong class="price-num">638180010198390412</strong></p>
-        <button type="button" onclick="copiarDato('638180010198390412')" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold shrink-0">Copiar</button>
-      </div>
-      <div class="flex items-center justify-between gap-2">
-        <p><span class="text-stone-500">💳 Tarjeta:</span> <strong class="price-num">5101250312517798</strong></p>
-        <button type="button" onclick="copiarDato('5101250312517798')" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold shrink-0">Copiar</button>
-      </div>
-      </div>
-      <div class="bg-amber-100 border-2 border-red-500 rounded-2xl p-3 text-center">
-        <p class="text-base font-extrabold text-red-700">⏳ IMPORTANTE</p>
-        <p class="text-sm font-extrabold leading-relaxed">Tu horario se apartará por un máximo de 2 horas para recibir tu anticipo. Pasado ese tiempo, quedará disponible para otra clienta. Se dará prioridad a quien confirme primero con su anticipo.</p>
-      </div>
-      <p class="font-bold text-center">📸 Envíanos tu comprobante para confirmar tu cita.</p>
-      <button type="button" onclick="cerrarModalAnticipo(); confirmarYAgendarCita()" class="w-full bg-aurora-wa text-white font-extrabold text-xs py-3.5 rounded-2xl">Entendido, apartar y enviar a WhatsApp</button>
-      <button type="button" onclick="cerrarModalAnticipo()" class="w-full text-stone-500 font-bold text-xs py-2">Regresar</button>
-    </div>
-  </div>
-
-<script>
+  <script>
     // =========================================================
     // CONEXIÓN REAL A GOOGLE SHEETS + ZONA HORARIA VERACRUZ
     // =========================================================
@@ -1134,14 +1109,14 @@
       return horarios.some(h => !esHoraPasadaHoy(fechaIso, h) && !todosOcupados.has(`${fechaIso}_${h}`));
     }
     function obtenerOcupadosLocales() {
-      try { return JSON.parse(localStorage.getItem("aurora_ocupados_cache") || "[]"); }
+      try { return JSON.parse(localStorage.getItem("aurora_ocupados_cache_" + proActual) || "[]"); }
       catch { return []; }
     }
     function guardarOcupadoLocal(clave) {
       const arr = obtenerOcupadosLocales();
       if (!arr.includes(clave)) {
         arr.push(clave);
-        localStorage.setItem("aurora_ocupados_cache", JSON.stringify(arr));
+        localStorage.setItem("aurora_ocupados_cache_" + proActual, JSON.stringify(arr));
       }
     }
 
@@ -1206,14 +1181,15 @@
     async function cargarDisponibilidadSheets() {
       const badge = document.getElementById("syncBadge");
       try {
-        const res = await fetch(API_URL, { method: "GET" });
+        const res = await fetch(API_URL + "?pro=" + proActual, { method: "GET" });
         const data = await res.json();
-        if (data && data.ok) {
+        if (data && data.pro && data.pro !== proActual) return;
+    if (data && data.ok) {
           aplicarPrecios(data.precios);
           ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
           diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
           // Sheets manda: borra el respaldo local para liberar citas canceladas
-          localStorage.removeItem("aurora_ocupados_cache");
+          localStorage.removeItem("aurora_ocupados_cache_" + proActual);
           badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Agenda en vivo (Hora Veracruz)</span>`;
           generarFechas();
           return;
@@ -1612,26 +1588,6 @@
       return true;
     }
 
-    function abrirModalAnticipo() {
-      if (!validarFormularioCita()) return;
-      document.getElementById("modalAnticipo").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function cerrarModalAnticipo() {
-      document.getElementById("modalAnticipo").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    async function copiarDato(valor) {
-      try {
-        await navigator.clipboard.writeText(valor);
-        showToast("✓ Copiado");
-      } catch {
-        showToast("No se pudo copiar, mantén presionado el número");
-      }
-    }
-
     async function confirmarYAgendarCita() {
       if (!validarFormularioCita()) return;
 
@@ -1651,7 +1607,7 @@
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
-            action: "agendarCita",
+            action: "agendarCita", pro: proActual,
             folio: folioActual,
             fecha: fechaSeleccionada.iso,
             hora: horaSeleccionada,
@@ -1697,7 +1653,8 @@
       let msg = `✨ *SOLICITUD DE CITA — AURORA BEAUTY BAR*\n`;
       msg += `Folio: *${folioActual}*\n`;
       msg += `━━━━━━━━━━━━━━━━━━\n`;
-      msg += `👤 *Clienta:* ${nombre}\n`;
+      msg += `💁 *Con:* ${PROS[proActual]}\n`;
+  msg += `👤 *Clienta:* ${nombre}\n`;
       msg += `📱 *WhatsApp:* ${telefono}\n`;
       msg += `📅 *Fecha:* ${fechaSeleccionada.labelLarga} (${fechaSeleccionada.iso})\n`;
       msg += `⏰ *Horario:* ${horaSeleccionada} (${duracion} min aprox)\n`;
@@ -1708,7 +1665,7 @@
       items.forEach(it => { msg += `• ${it.nombre} — ${formatMXN(it.precio)}\n`; });
       msg += `━━━━━━━━━━━━━━━━━━\n`;
       msg += `💰 *Total estimado:* ${formatMXN(total)} MXN\n\n`;
-      msg += `¡Hola Valeria! Ya aparté mi espacio desde tu página web, ¿me confirmas por favor? 😊`;
+      msg += `¡Hola ${PROS[proActual]}! Ya aparté mi espacio desde tu página web, ¿me confirmas por favor? 😊`;
 
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
       showToast("✓ ¡Cita registrada! Puedes activar tu recordatorio abajo.");
@@ -1765,7 +1722,8 @@
 
     function construirSystemPromptAurora() {
       const lista = CONFIG.servicios.map(s => `- ${s.nombre} (${s.cat}): $${s.precio} MXN (${s.duracion} min). ${s.desc}`).join("\n");
-      return `Eres Aurora, la asesora de belleza de Aurora Beauty Bar by Valeria Fuentes en Veracruz. Habla de forma cálida, amable, cercana y natural en español de México.
+      return `${proActual === "eva" ? "IMPORTANTE: la clienta eligió a Eva, que solo hace uñas y pies. Ofrece únicamente los servicios de la lista." : ""}
+Eres Aurora, la asesora de belleza de Aurora Beauty Bar by Valeria Fuentes en Veracruz. Habla de forma cálida, amable, cercana y natural en español de México.
 
 Datos oficiales del estudio:
 - Ubicación: ${CONFIG.ubicacion}
@@ -2086,7 +2044,36 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
     // =========================================================
     // PANEL PRIVADO PARA VALERIA (CITAS + CERRAR DÍAS + VOZ)
     // =========================================================
-    function abrirModalValeria() {
+    // ===== VALERIA / EVA =====
+let proActual = "valeria";
+const BASE = { servicios: CONFIG.servicios, orden: CONFIG.categoriasOrden, dest: CONFIG.categoriasDestacadas, galeria: CONFIG.galeria };
+const PROS = { valeria: "Valeria", eva: "Eva" };
+const CATS_EVA = ["Uñas", "Pedicure"];
+function elegirPro(pro) {
+  proActual = pro === "eva" ? "eva" : "valeria";
+  const eva = proActual === "eva", n = PROS[proActual];
+  CONFIG.servicios = eva ? BASE.servicios.filter(s => CATS_EVA.includes(s.cat) || s.id === "o1")
+    .map(s => s.id === "o1" ? { ...s, desc: "Retiro cuidadoso de gelish, acrílico o soft gel." } : s) : BASE.servicios;
+  CONFIG.categoriasOrden = eva ? ["Todos", ...CATS_EVA, "Otros servicios"] : BASE.orden;
+  CONFIG.categoriasDestacadas = eva ? BASE.dest.filter(c => CATS_EVA.includes(c.filtro)) : BASE.dest;
+  CONFIG.galeria = eva ? BASE.galeria.slice(0, 2) : BASE.galeria;
+  categoriaActiva = "Todos"; seleccionados.clear(); horaSeleccionada = null;
+  ocupadosSheets = []; diasBloqueadosSheets = [];
+  renderQuickCategories(); renderGaleria(); renderCategorias(); renderServicios(); actualizarPase();
+  document.getElementById("proModal").classList.add("hidden");
+  document.body.style.overflow = "";
+  document.getElementById("btnCambiarPro").textContent = "Con " + n + " ▾";
+  document.querySelector("#valeriaModal h3").textContent = "Modo " + n + " · Panel de Agenda";
+  document.querySelector("#valeriaLoginView h4").textContent = "Acceso privado para " + n;
+  cargarDisponibilidadSheets();
+}
+function abrirSelectorPro() {
+  if (adminPinActivo) cerrarSesionValeria();
+  document.getElementById("proModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function abrirModalValeria() {
       document.getElementById("valeriaModal").classList.remove("hidden");
       document.body.style.overflow = "hidden";
       lucide.createIcons();
@@ -2118,7 +2105,8 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         });
         const data = await res.json();
         if (data && data.ok) {
-          adminPinActivo = pin;
+          if (data.pro && data.pro !== proActual) elegirPro(data.pro);
+      adminPinActivo = pin;
           adminUsuarioActivo = usuario;
           document.getElementById("valeriaPinInput").value = "";
           mostrarDashboardValeria();
@@ -2166,7 +2154,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "datosAdmin", usuario: adminUsuarioActivo, pin: adminPinActivo })
+          body: JSON.stringify({ action: "datosAdmin", usuario: adminUsuarioActivo, pro: proActual, pin: adminPinActivo })
         });
         const data = await res.json();
         // Si venció o se desactivó mientras estaba dentro, se cierra el panel
@@ -2179,8 +2167,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         }
         if (data && data.ok) {
           mostrarMensualidad(data.mensualidad);
-          // Las canceladas no se muestran en el panel (siguen guardadas en la hoja)
-          citasAdmin = (Array.isArray(data.citas) ? data.citas : []).filter(c => c.estado !== "Cancelada");
+          citasAdmin = Array.isArray(data.citas) ? data.citas.filter(c => c.estado !== "Cancelada") : [];
           aplicarPrecios(data.precios);
           ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
           diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
@@ -2216,7 +2203,8 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
 
     function aplicarPrecios(precios) {
       if (!precios) return;
-      CONFIG.servicios.forEach(sv => { if (precios[sv.id]) sv.precio = precios[sv.id]; });
+      BASE.servicios.forEach(sv => { const p = (proActual === "eva" && precios["eva_" + sv.id]) || precios[sv.id]; if (p) sv.precio = p; });
+  if (proActual === "eva") CONFIG.servicios.forEach(sv => { sv.precio = precios["eva_" + sv.id] || precios[sv.id] || sv.precio; });
       renderServicios();
       actualizarPase();
     }
@@ -2228,7 +2216,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "guardarPrecio", usuario: adminUsuarioActivo, pin: adminPinActivo, id, precio })
+          body: JSON.stringify({ action: "guardarPrecio", usuario: adminUsuarioActivo, pro: proActual, pin: adminPinActivo, id, precio })
         });
         const data = await res.json();
         if (data && data.ok) {
@@ -2434,7 +2422,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "actualizarEstadoCita", usuario: adminUsuarioActivo, pin: adminPinActivo, id, estado: nuevoEstado })
+          body: JSON.stringify({ action: "actualizarEstadoCita", usuario: adminUsuarioActivo, pro: proActual, pin: adminPinActivo, id, estado: nuevoEstado })
         });
         const data = await res.json();
         if (data && data.ok) {
@@ -2454,7 +2442,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "toggleDiaBloqueado", usuario: adminUsuarioActivo, pin: adminPinActivo, fecha: fechaIso, motivo: "Cerrado por Valeria" })
+          body: JSON.stringify({ action: "toggleDiaBloqueado", usuario: adminUsuarioActivo, pro: proActual, pin: adminPinActivo, fecha: fechaIso, motivo: "Cerrado por " + PROS[proActual] })
         });
         const data = await res.json();
         if (data && data.ok) {
@@ -2526,7 +2514,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         escuchandoVoz = true;
         btn.classList.add("mic-listening");
         pill.textContent = "Escuchando...";
-        document.getElementById("voiceResponseText").textContent = "Te escucho, Valeria... pregunta por tus citas de hoy, mañana o el total del día.";
+        document.getElementById("voiceResponseText").textContent = "Te escucho, " + PROS[proActual] + "... pregunta por tus citas de hoy, mañana o el total del día.";
       };
       reconocimientoVoz.onresult = (event) => procesarComandoVozValeria(event.results[0][0].transcript);
       reconocimientoVoz.onerror = () => {
@@ -2545,12 +2533,6 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
 
     function formatearHoraParaVoz(horaStr) {
       return String(horaStr || "").replace(":00", "").replace(/AM/i, "de la mañana").replace(/PM/i, "de la tarde");
-    }
-
-    function estadoParaVoz(estado) {
-      if (estado === "Confirmada") return "ya está confirmada";
-      if (estado === "Completada") return "ya está completada";
-      return "todavía no está confirmada";
     }
 
     async function procesarComandoVozValeria(textoDicho) {
@@ -2580,7 +2562,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
           hablarValeria("Para mañana no tienes citas agendadas todavía, tienes el día libre.");
           return;
         }
-        const detalle = citasManana.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}, ${estadoParaVoz(c.estado)}`).join("; ");
+        const detalle = citasManana.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}`).join("; ");
         hablarValeria(`Mañana tienes ${citasManana.length} ${citasManana.length === 1 ? "cita" : "citas"} agendadas: ${detalle}.`);
         return;
       }
@@ -2598,7 +2580,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
           }
           return;
         }
-        const detalle = citasHoy.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}, ${estadoParaVoz(c.estado)}`).join("; ");
+        const detalle = citasHoy.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}`).join("; ");
         hablarValeria(`Hoy tienes ${citasHoy.length} ${citasHoy.length === 1 ? "cita" : "citas"} agendadas: ${detalle}.`);
         return;
       }
