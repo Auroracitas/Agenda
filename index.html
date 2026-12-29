@@ -182,6 +182,13 @@
     </div>
   </header>
 
+  <div role="note" class="max-w-6xl mx-auto px-4 pt-4">
+    <div class="bg-amber-50 border-2 border-aurora-hot rounded-2xl p-4 shadow-md text-center">
+      <p class="text-base font-extrabold uppercase tracking-wide text-aurora-hot">⚠️ Importante</p>
+      <p class="text-sm font-bold text-aurora-ink leading-relaxed mt-1">Los diseños elaborados de uñas se cotizan por separado. Los tratamientos capilares dependen del largo del cabello. Al agendar tu cita confirmamos disponibilidad, anticipo y detalles directo contigo por WhatsApp.</p>
+    </div>
+  </div>
+
   <!-- HERO CON MASCOTA DE AURORA BRILLANDO MÁS QUE LAS ESTRELLAS -->
   <section id="inicio" class="max-w-6xl mx-auto px-4 pt-6 sm:pt-10 pb-8">
     <div class="relative overflow-hidden bg-gradient-to-br from-white via-aurora-blush to-pink-100/80 border border-rose-200/80 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -308,12 +315,6 @@
       <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
-      <div class="bg-white border border-rose-200/70 rounded-2xl p-4 text-xs text-stone-600 flex items-start gap-3">
-        <i data-lucide="sparkles" class="w-4 h-4 text-aurora-rose shrink-0 mt-0.5"></i>
-        <p class="leading-relaxed">
-          <strong>Importante:</strong> Los diseños elaborados de uñas se cotizan por separado. Los tratamientos capilares dependen del largo del cabello. Al agendar tu cita confirmamos disponibilidad, anticipo y detalles directo contigo por WhatsApp.
-        </p>
-      </div>
     </section>
 
     <!-- PASO 2: DISPONIBILIDAD EN VIVO POR SEMANAS (HORA VERACRUZ) -->
@@ -826,6 +827,10 @@
             class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-aurora-wine shrink-0">
             Cerrar Días
           </button>
+          <button type="button" onclick="cambiarTabValeria('precios')" id="tabBtnPrecios"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-aurora-wine shrink-0">
+            Precios
+          </button>
         </div>
 
         <p id="avisoMensualidad" class="hidden px-4 py-2 text-xs font-extrabold text-center shrink-0"></p>
@@ -1177,6 +1182,7 @@
         const res = await fetch(API_URL, { method: "GET" });
         const data = await res.json();
         if (data && data.ok) {
+          aplicarPrecios(data.precios);
           ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
           diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
           // Sheets manda: borra el respaldo local para liberar citas canceladas
@@ -1876,6 +1882,12 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
       return CONFIG.servicios.filter(s => q.includes(normalizarTexto(s.nombre))).slice(0, 4);
     }
 
+    function listaPrecios(...categorias) {
+      return CONFIG.servicios
+        .filter(sv => categorias.length === 0 || categorias.includes(sv.cat))
+        .map(sv => `• ${sv.nombre}: ${formatMXN(sv.precio)}`).join("\n");
+    }
+
     function generarRespuestaTextoLocal(msgOriginal) {
       const q = normalizarTexto(msgOriginal).trim();
 
@@ -1888,42 +1900,42 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
       }
       if (q.includes("pestana") || q.includes("lash") || q.includes("volumen") || q.includes("wispy") || q.includes("foxy") || q.includes("anime")) {
         return {
-          texto: `Tenemos opciones hermosas de pestañas 👁️✨:\n• Naturales: Lash Lifting ($420), Lifting Crown ($480), Clásicas ($520), Híbridas ($600).\n• Volumen: Baby Volumen ($620), Hawaiano ($660), Griego ($700), Queen Volumen ($780), Wispy Híbridas ($680), Wispy Volumen ($760).\n• Tendencia: Rímel, Mojado, Foxy, Eyeliner, Espresso Lash, Kyle, Ala de Ángel, Aura, Anime, Super Anime, Sakura, Comic, Medusa, Bratz y Pop de Color.`,
+          texto: `Nuestras pestañas 👁️✨:\n${listaPrecios("Pestañas naturales", "Pestañas volumen", "Pestañas tendencia")}`,
           escalar: false,
           sugeridos: CONFIG.servicios.filter(s => ["pn3", "pv6", "pt3"].includes(s.id))
         };
       }
       if (q.includes("una") || q.includes("acrilic") || q.includes("soft gel") || q.includes("gelish")) {
         return {
-          texto: `En uñas manejamos 💅:\n• Gelish en manos ($250)\n• Manicura con Gelish ($300)\n• Acrílicas lisas ($380)\n• Uñas con diseño sencillo ($430)\n• Soft Gel con diseño sencillo ($420)\n\nDiseños elaborados se cotizan directo con Valeria al ${CONFIG.telefonoVisible}.`,
+          texto: `En uñas manejamos 💅:\n${listaPrecios("Uñas")}`,
           escalar: false,
           sugeridos: CONFIG.servicios.filter(s => ["u1", "u2", "u3", "u5"].includes(s.id))
         };
       }
       if (q.includes("cabello") || q.includes("capilar") || q.includes("keratina") || q.includes("botox") || q.includes("plex") || q.includes("nanoplastia") || q.includes("hyaluroplastia")) {
         return {
-          texto: `En tratamientos capilares tenemos ✨:\n• Plex capilar (desde $550)\n• Botox capilar (desde $650)\n• Hyaluroplastia (desde $850)\n• Nanokeratina (desde $950)\n• Nanoplastia (desde $1,100)\n\nEl costo exacto depende del largo de tu cabello; puedes confirmarlo con Valeria al ${CONFIG.telefonoVisible}.`,
+          texto: `Tratamientos capilares ✨ (precio base según largo):\n${listaPrecios("Tratamientos capilares")}`,
           escalar: true,
           sugeridos: CONFIG.servicios.filter(s => ["tc1", "tc2", "tc5"].includes(s.id))
         };
       }
       if (q.includes("pedi") || q.includes("pie") || q.includes("acripie")) {
         return {
-          texto: `Para tus pies tenemos Pedi Express ($250), Pedispa Deluxe ($380), Gelish en pies ($240) y Acrípie liso ($360) ✨`,
+          texto: `Para tus pies ✨:\n${listaPrecios("Pedicure")}`,
           escalar: false,
           sugeridos: CONFIG.servicios.filter(s => ["p1", "p2", "p3", "p4"].includes(s.id))
         };
       }
       if (q.includes("ceja") || q.includes("laminado")) {
         return {
-          texto: `En cejas manejamos Depilación de cejas ($150), Cejas 4K ($350) y Laminado de cejas ($400) ✨`,
+          texto: `En cejas ✨:\n${listaPrecios("Cejas")}`,
           escalar: false,
           sugeridos: CONFIG.servicios.filter(s => ["c1", "c2", "c3"].includes(s.id))
         };
       }
       if (q.includes("precio") || q.includes("costo") || q.includes("cuanto") || q.includes("catalogo")) {
         return {
-          texto: `Te resumo nuestros costos base ✨:\n• Uñas: $250 a $430\n• Pedicure: $240 a $380\n• Cejas: $150 a $400\n• Pestañas: $420 a $800\n• Capilares: desde $550 (según largo)\n• Retiro: $120`,
+          texto: `Nuestros precios base ✨:\n${listaPrecios()}`,
           escalar: false,
           sugeridos: []
         };
@@ -2121,6 +2133,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         if (data && data.ok) {
           mostrarMensualidad(data.mensualidad);
           citasAdmin = Array.isArray(data.citas) ? data.citas : [];
+          aplicarPrecios(data.precios);
           ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
           diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
           const horaVer = new Intl.DateTimeFormat("es-MX", {
@@ -2153,9 +2166,37 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
       document.getElementById("countProximas").textContent = proximas.length;
     }
 
+    function aplicarPrecios(precios) {
+      if (!precios) return;
+      CONFIG.servicios.forEach(sv => { if (precios[sv.id]) sv.precio = precios[sv.id]; });
+      renderServicios();
+      actualizarPase();
+    }
+
+    async function guardarPrecioAdmin(id) {
+      const precio = Number(document.getElementById("precio_" + id).value);
+      if (!(precio > 0)) { showToast("Escribe un precio válido"); return; }
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "guardarPrecio", usuario: adminUsuarioActivo, pin: adminPinActivo, id, precio })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          aplicarPrecios({ [id]: precio });
+          showToast("✓ Precio actualizado");
+        } else {
+          showToast(data.error || "No se pudo guardar");
+        }
+      } catch {
+        showToast("Error de conexión al guardar el precio");
+      }
+    }
+
     function cambiarTabValeria(tab) {
       tabValeriaActual = tab;
-      ["hoy", "proximas", "bloquear"].forEach(t => {
+      ["hoy", "proximas", "bloquear", "precios"].forEach(t => {
         const el = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
         el.className = t === tab
           ? "px-3.5 py-2 rounded-t-xl text-xs font-extrabold border-b-2 border-aurora-rose text-aurora-wine shrink-0"
@@ -2178,6 +2219,18 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
     function renderTabValeria() {
       const box = document.getElementById("valeriaTabContent");
       const hoy = obtenerHoyISO();
+
+      if (tabValeriaActual === "precios") {
+        box.innerHTML = CONFIG.servicios.map(sv => `
+          <div class="bg-white border border-rose-100 rounded-2xl p-3 flex items-center gap-2">
+            <label for="precio_${sv.id}" class="flex-1 text-xs font-bold text-aurora-ink">${sv.nombre}</label>
+            <span class="text-xs text-stone-500">$</span>
+            <input type="number" min="1" id="precio_${sv.id}" value="${sv.precio}" class="w-20 border border-rose-200 rounded-lg px-2 py-1 text-xs" />
+            <button type="button" onclick="guardarPrecioAdmin('${sv.id}')" class="px-3 py-1.5 rounded-lg bg-aurora-wine text-white text-[11px] font-bold">Guardar</button>
+          </div>
+        `).join("");
+        return;
+      }
 
       if (tabValeriaActual === "hoy") {
         const lista = obtenerCitasDeFecha(hoy);
