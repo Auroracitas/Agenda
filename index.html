@@ -2179,7 +2179,8 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
         }
         if (data && data.ok) {
           mostrarMensualidad(data.mensualidad);
-          citasAdmin = Array.isArray(data.citas) ? data.citas : [];
+          // Las canceladas no se muestran en el panel (siguen guardadas en la hoja)
+          citasAdmin = (Array.isArray(data.citas) ? data.citas : []).filter(c => c.estado !== "Cancelada");
           aplicarPrecios(data.precios);
           ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
           diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
@@ -2546,6 +2547,12 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
       return String(horaStr || "").replace(":00", "").replace(/AM/i, "de la mañana").replace(/PM/i, "de la tarde");
     }
 
+    function estadoParaVoz(estado) {
+      if (estado === "Confirmada") return "ya está confirmada";
+      if (estado === "Completada") return "ya está completada";
+      return "todavía no está confirmada";
+    }
+
     async function procesarComandoVozValeria(textoDicho) {
       if (adminPinActivo) {
         await cargarDatosAdmin();
@@ -2573,7 +2580,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
           hablarValeria("Para mañana no tienes citas agendadas todavía, tienes el día libre.");
           return;
         }
-        const detalle = citasManana.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}`).join("; ");
+        const detalle = citasManana.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}, ${estadoParaVoz(c.estado)}`).join("; ");
         hablarValeria(`Mañana tienes ${citasManana.length} ${citasManana.length === 1 ? "cita" : "citas"} agendadas: ${detalle}.`);
         return;
       }
@@ -2591,7 +2598,7 @@ INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
           }
           return;
         }
-        const detalle = citasHoy.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}`).join("; ");
+        const detalle = citasHoy.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}, ${estadoParaVoz(c.estado)}`).join("; ");
         hablarValeria(`Hoy tienes ${citasHoy.length} ${citasHoy.length === 1 ? "cita" : "citas"} agendadas: ${detalle}.`);
         return;
       }
