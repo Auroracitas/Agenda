@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Aurora Beauty Bar · by Valeria Fuentes | Tu belleza, tu estilo</title>
+  <meta name="description" content="Aurora Beauty Bar by Valeria Fuentes en Veracruz. Uñas, pedicure, cejas, pestañas y tratamientos capilares. Agenda tu cita en línea 24/7." />
+  <meta name="theme-color" content="#D93879" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- html2canvas para descargar el Pase de Cita en PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            aurora: {
+              hot: '#EC1C7A',
+              rose: '#D93879',
+              roseDark: '#A82159',
+              wine: '#6A183B',
+              blush: '#FFF0F6',
+              petal: '#FCE1EE',
+              cream: '#FCF8F9',
+              gold: '#E5B454',
+              ink: '#24161D',
+              wa: '#16A34A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background-color: #FCF8F9;
+      color: #24161D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    .price-num { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .animate-float-mascot { animation: floatMascot 4.2s ease-in-out infinite; will-change: transform; }
+
+    @keyframes superGlowPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; filter: blur(22px); }
+      50% { transform: scale(1.12); opacity: 1; filter: blur(28px); }
+    }
+    .super-aura { animation: superGlowPulse 3.6s ease-in-out infinite; will-change: transform, opacity; }
+
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      20% { opacity: 0.55; }
+      55% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+    }
+    .mascot-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+      animation: sheenSweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes starUpDownA {
+      0%, 100% { transform: translateY(0px) scale(0.88) rotate(0deg); opacity: 0.55; }
+      50% { transform: translateY(-13px) scale(1.22) rotate(14deg); opacity: 1; }
+    }
+    @keyframes starUpDownB {
+      0%, 100% { transform: translateY(-10px) scale(1.15) rotate(-10deg); opacity: 1; }
+      50% { transform: translateY(6px) scale(0.75) rotate(12deg); opacity: 0.45; }
+    }
+    @keyframes starUpDownC {
+      0%, 100% { transform: translateY(4px) scale(0.8) rotate(0deg); opacity: 0.5; }
+      50% { transform: translateY(-11px) scale(1.18) rotate(-18deg); opacity: 1; }
+    }
+    .star-bob-1 { animation: starUpDownA 2.8s ease-in-out infinite; will-change: transform, opacity; }
+    .star-bob-2 { animation: starUpDownB 3.4s ease-in-out infinite 0.3s; will-change: transform, opacity; }
+    .star-bob-3 { animation: starUpDownC 3.1s ease-in-out infinite 0.7s; will-change: transform, opacity; }
+    .star-bob-4 { animation: starUpDownA 3.9s ease-in-out infinite 1.1s; will-change: transform, opacity; }
+    .star-bob-5 { animation: starUpDownB 2.6s ease-in-out infinite 0.5s; will-change: transform, opacity; }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bubble { animation: bubbleFloat 3s ease-in-out infinite; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-up { animation: fadeUp 0.28s ease-out backwards; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .dot-1 { animation: bounceDot 1.2s infinite 0s; }
+    .dot-2 { animation: bounceDot 1.2s infinite 0.2s; }
+    .dot-3 { animation: bounceDot 1.2s infinite 0.4s; }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(217, 56, 121, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(217, 56, 121, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 56, 121, 0); }
+    }
+    .mic-listening { animation: micPulse 1.3s infinite; }
+  </style>
+</head>
+<body class="pb-32 min-h-[100dvh]">
+
+  <!-- BARRA SUPERIOR -->
+  <div class="bg-aurora-wine text-rose-50 text-[11px] py-2 px-3 text-center font-medium tracking-wide">
+    ✦ AURORA BEAUTY BAR · BY VALERIA FUENTES &nbsp;•&nbsp; Atención únicamente con cita previa ✦
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2.5 min-w-0">
+        <div class="h-11 w-auto max-w-[140px] rounded-xl overflow-hidden shrink-0 flex items-center">
+          <img id="headerLogoImg" alt="Aurora Beauty Bar" class="h-10 w-auto object-contain" />
+        </div>
+        <div class="min-w-0 hidden sm:block">
+          <p class="font-serif font-bold text-xl leading-none text-aurora-ink truncate">Aurora Beauty Bar</p>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-aurora-rose font-extrabold truncate mt-0.5">by Valeria Fuentes</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-stone-600">
+        <a href="#servicios" class="hover:text-aurora-rose transition">Servicios</a>
+        <a href="#galeria" class="hover:text-aurora-rose transition">Galería</a>
+        <a href="#agendar" class="hover:text-aurora-rose transition">Disponibilidad</a>
+        <a href="#dudas" class="hover:text-aurora-rose transition">¿Dudas?</a>
+        <a href="#contacto" class="hover:text-aurora-rose transition">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="abrirModalValeria()" title="Modo Valeria (Panel privado)"
+          class="p-2.5 rounded-full bg-aurora-cream hover:bg-aurora-petal text-stone-500 hover:text-aurora-wine border border-rose-100 transition">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </button>
+        <a href="#agendar"
+          class="bg-gradient-to-r from-aurora-hot to-aurora-wine hover:opacity-95 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-md transition">
+          Agendar ✦
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO CON MASCOTA DE AURORA BRILLANDO MÁS QUE LAS ESTRELLAS -->
+  <section id="inicio" class="max-w-6xl mx-auto px-4 pt-6 sm:pt-10 pb-8">
+    <div class="relative overflow-hidden bg-gradient-to-br from-white via-aurora-blush to-pink-100/80 border border-rose-200/80 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+      <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-pink-200/50 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-amber-100/60 blur-3xl"></div>
+      <span class="star-bob-4 pointer-events-none absolute top-5 left-1/2 text-aurora-gold/70 text-sm select-none">✦</span>
+      <span class="star-bob-2 pointer-events-none absolute bottom-6 left-1/3 text-aurora-rose/50 text-xs select-none">✨</span>
+
+      <div class="md:col-span-7 space-y-4 relative z-10">
+        <div class="inline-flex items-center gap-2 bg-white/95 text-aurora-roseDark border border-rose-200 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Tu belleza, tu personalidad • Agenda en vivo 24/7</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-aurora-ink leading-[1.04]">
+          Tu belleza,<br />
+          <span class="italic text-aurora-hot">tu estilo.</span>
+        </h1>
+
+        <p class="text-xs sm:text-sm font-bold text-aurora-wine tracking-wide">
+          Uñas · Pedicure · Pestañas · Cejas · Tratamientos capilares
+        </p>
+
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-xl">
+          Explora nuestros servicios, consulta horarios disponibles en vivo y agenda tu cita en segundos. ¿Tienes una foto de inspiración o no sabes qué te queda mejor? Mándasela a nuestra asistente IA y te recomienda al instante.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a href="#servicios"
+            class="bg-aurora-ink hover:bg-stone-800 text-white text-xs font-extrabold px-5 py-3.5 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+            <span>Explorar servicios y agendar</span>
+            <i data-lucide="calendar-heart" class="w-4 h-4 text-rose-300"></i>
+          </a>
+          <button type="button" onclick="abrirChatIA(true)"
+            class="bg-white hover:bg-aurora-blush text-aurora-wine border border-rose-200 text-xs font-extrabold px-5 py-3.5 rounded-2xl shadow-sm transition transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+            <i data-lucide="camera" class="w-4 h-4 text-aurora-hot"></i>
+            <span>Escanear foto y recomendar</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-[11px] text-stone-500 font-semibold">
+          <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-aurora-rose"></i> Lun–Vie 9am–7pm · Sáb 8am–3pm</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-aurora-rose"></i> Virginia, Veracruz</span>
+        </div>
+      </div>
+
+      <!-- Mascota de Aurora brillando más que las estrellas -->
+      <div class="md:col-span-5 relative flex items-center justify-center py-5">
+        <div class="relative w-64 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div class="super-aura pointer-events-none absolute inset-2 rounded-full bg-gradient-to-tr from-pink-400/55 via-amber-200/70 to-rose-300/60"></div>
+          <div class="pointer-events-none absolute inset-8 rounded-full bg-white/80 blur-2xl"></div>
+
+          <svg class="star-bob-1 pointer-events-none absolute -top-3 left-5 w-9 h-9 text-aurora-gold drop-shadow-[0_0_8px_rgba(229,180,84,0.9)] z-20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0.5L14.8 9.2L23.5 12L14.8 14.8L12 23.5L9.2 14.8L0.5 12L9.2 9.2L12 0.5Z"/>
+          </svg>
+          <svg class="star-bob-2 pointer-events-none absolute top-6 -right-2 w-10 h-10 text-aurora-hot drop-shadow-[0_0_10px_rgba(236,28,122,0.75)] z-20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0.5L14.4 9.6L23.5 12L14.4 14.4L12 23.5L9.6 14.4L0.5 12L9.6 9.6L12 0.5Z"/>
+          </svg>
+          <svg class="star-bob-3 pointer-events-none absolute bottom-14 -left-3 w-8 h-8 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)] z-20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"/>
+          </svg>
+          <svg class="star-bob-4 pointer-events-none absolute bottom-5 right-3 w-7 h-7 text-aurora-gold drop-shadow-[0_0_8px_rgba(229,180,84,0.9)] z-20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"/>
+          </svg>
+          <svg class="star-bob-5 pointer-events-none absolute top-1/3 -left-4 w-5 h-5 text-white drop-shadow-[0_0_6px_rgba(236,28,122,0.8)] z-20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"/>
+          </svg>
+          <svg class="star-bob-1 pointer-events-none absolute top-2 right-12 w-5 h-5 text-white drop-shadow-[0_0_8px_rgba(229,180,84,0.95)] z-20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"/>
+          </svg>
+          <span class="star-bob-3 pointer-events-none absolute top-1/2 -right-3 text-aurora-gold text-xl drop-shadow z-20 select-none">✨</span>
+          <span class="star-bob-5 pointer-events-none absolute -top-2 right-24 text-pink-400 text-base z-20 select-none">✦</span>
+
+          <div class="animate-float-mascot mascot-sheen relative z-10 w-56 h-64 sm:w-64 sm:h-72 rounded-[2.4rem] bg-gradient-to-b from-white via-aurora-blush to-pink-100 border-4 border-white shadow-[0_18px_50px_rgba(236,28,122,0.28)] overflow-hidden flex items-center justify-center ring-2 ring-amber-200/80">
+            <img id="heroMascotImg" alt="Mascota oficial de Aurora Beauty Bar" class="w-full h-full object-cover object-top" />
+          </div>
+
+          <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-white/95 backdrop-blur border border-rose-200 rounded-full px-4 py-1.5 shadow-lg flex items-center gap-2 whitespace-nowrap">
+            <span class="text-aurora-gold">✦</span>
+            <p class="text-[11px] font-extrabold text-aurora-wine tracking-wide">Aurora Beauty Bar · Oficial</p>
+            <span class="text-aurora-gold">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-4 space-y-14">
+
+    <!-- ACCESOS RÁPIDOS DE CATEGORÍA -->
+    <section class="reveal space-y-5">
+      <div class="text-center max-w-2xl mx-auto space-y-1.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">Catálogo de servicios</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-ink">Todo tu glow, en un solo lugar</h2>
+        <p class="text-xs sm:text-sm text-stone-500">Toca cualquier especialidad para filtrar servicios, precios y agendar tu cita.</p>
+      </div>
+      <div id="quickCategoryCards" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- INSPIRACIÓN AURORA (GALERÍA) -->
+    <section id="galeria" class="reveal space-y-5 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">✦ Inspiración Aurora</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-ink">Trabajos realizados en nuestro estudio</h2>
+        </div>
+        <p class="text-xs text-stone-500">Un toque de color, creatividad y mucho estilo.</p>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- PASO 1: EXPLORA EL CATÁLOGO -->
+    <section id="servicios" class="reveal space-y-5 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">Paso 1 de 3 • Encuentra tu favorito</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-ink">Explora el catálogo</h2>
+        </div>
+        <p class="text-xs text-stone-500">Selecciona uno o varios servicios para sumarlos a tu cita.</p>
+      </div>
+
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+      <div class="bg-white border border-rose-200/70 rounded-2xl p-4 text-xs text-stone-600 flex items-start gap-3">
+        <i data-lucide="sparkles" class="w-4 h-4 text-aurora-rose shrink-0 mt-0.5"></i>
+        <p class="leading-relaxed">
+          <strong>Importante:</strong> Los diseños elaborados de uñas se cotizan por separado. Los tratamientos capilares dependen del largo del cabello. Al agendar tu cita confirmamos disponibilidad, anticipo y detalles directo contigo por WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <!-- PASO 2: DISPONIBILIDAD EN VIVO POR SEMANAS (HORA VERACRUZ) -->
+    <section id="agendar" class="reveal space-y-5 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">Paso 2 de 3 • Agenda en vivo (Hora Veracruz)</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-ink">Consulta disponibilidad y elige tu horario</h2>
+        </div>
+        <div id="syncBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-white border border-rose-200 text-stone-600 w-fit">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>Sincronizando agenda...</span>
+        </div>
+      </div>
+
+      <div class="bg-white border border-rose-100 rounded-3xl p-4 sm:p-6 shadow-sm space-y-6">
+        <!-- Navegación por semanas -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label class="text-xs font-extrabold uppercase tracking-wider text-stone-500">1. Elige el día disponible</label>
+              <p id="weekRangeLabel" class="text-xs font-bold text-aurora-wine mt-0.5">Esta semana</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnPrevWeek" onclick="cambiarSemana(-1)"
+                class="px-3 py-1.5 rounded-xl bg-aurora-cream hover:bg-aurora-petal border border-rose-200 text-xs font-bold text-aurora-wine disabled:opacity-40 disabled:cursor-not-allowed transition inline-flex items-center gap-1">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                <span>Anterior</span>
+              </button>
+              <button type="button" id="btnNextWeek" onclick="cambiarSemana(1)"
+                class="px-3 py-1.5 rounded-xl bg-aurora-hot hover:bg-aurora-roseDark text-white text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition inline-flex items-center gap-1 shadow-xs">
+                <span>Próxima semana</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="datesContainer" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+        </div>
+
+        <!-- Horarios -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+              2. Horarios para <span id="selectedDayLabel" class="text-aurora-rose">este día</span>
+            </label>
+            <div class="flex items-center gap-3 text-[11px] font-semibold text-stone-500">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-white border border-rose-300 inline-block"></span> Disponible</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-stone-200 inline-block"></span> Ocupado / Pasado</span>
+            </div>
+          </div>
+          <div id="timesContainer" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3: DATOS, PASE DE CITA Y RECORDATORIO AL CELULAR -->
+    <section id="confirmar" class="reveal space-y-5 scroll-mt-20">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">Paso 3 de 3 • Reserva final</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-ink">Tus datos y Pase de Cita</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 bg-white border border-rose-100 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1.5">Tu Nombre Completo *</label>
+              <input type="text" id="cliNombre" oninput="actualizarPase()" placeholder="Ej. Sofía Hernández"
+                class="w-full bg-aurora-cream border border-rose-200/80 focus:border-aurora-rose rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1.5">Tu WhatsApp (10 dígitos) *</label>
+              <input type="tel" id="cliTelefono" oninput="actualizarPase()" placeholder="Ej. 229 123 4567"
+                class="w-full bg-aurora-cream border border-rose-200/80 focus:border-aurora-rose rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1.5">¿Necesitas retiro de material previo?</label>
+            <select id="cliRetiro" onchange="actualizarPase()"
+              class="w-full bg-aurora-cream border border-rose-200/80 focus:border-aurora-rose rounded-xl px-3.5 py-2.5 text-sm outline-none transition">
+              <option value="No, sin trabajo previo">No, vengo sin trabajo previo</option>
+              <option value="Sí, retiro de Gelish">Sí, retiro de Gelish</option>
+              <option value="Sí, retiro de Acrílico / Soft Gel">Sí, retiro de Acrílico / Soft Gel</option>
+              <option value="Sí, retiro de Pestañas">Sí, retiro de Pestañas</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-600 mb-1.5">Notas o idea de diseño (opcional)</label>
+            <textarea id="cliNotas" rows="3" oninput="actualizarPase()" placeholder="Ej. Tono vino con glitter, largo de cabello medio, o llevo foto de referencia..."
+              class="w-full bg-aurora-cream border border-rose-200/80 focus:border-aurora-rose rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none transition"></textarea>
+          </div>
+
+          <div class="bg-aurora-blush border border-rose-200/70 rounded-2xl p-4 text-xs text-stone-600 space-y-1.5">
+            <p class="font-extrabold text-aurora-wine flex items-center gap-1.5">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-aurora-rose"></i> Confirmación y recordatorio en tu celular
+            </p>
+            <p>• Al confirmar, tu espacio se aparta al instante en nuestra agenda para que nadie más lo tome.</p>
+            <p>• Podrás activar un <strong>recordatorio automático en tu celular</strong> (Google Calendar o iPhone) para que te avise antes de tu cita con la hora, el día y tu servicio.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <div id="paseVisual" class="bg-white border-2 border-dashed border-rose-300 rounded-3xl p-5 shadow-sm space-y-3.5 relative overflow-hidden">
+            <div class="text-center border-b border-dashed border-rose-200 pb-3">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">✦ Pase de Cita ✦</p>
+              <h4 class="font-serif text-2xl font-bold text-aurora-ink leading-tight mt-0.5">Aurora Beauty Bar</h4>
+              <p class="text-[10px] text-stone-400 font-semibold">by Valeria Fuentes • Veracruz</p>
+              <p id="paseFolio" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-aurora-blush text-aurora-wine text-[11px] font-extrabold price-num">Folio: AUR-0000</p>
+            </div>
+
+            <div class="text-xs space-y-1.5 border-b border-dashed border-rose-200 pb-3">
+              <div class="flex justify-between gap-2"><span class="text-stone-500">Clienta:</span><strong id="paseNombre" class="text-right truncate">—</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">Fecha:</span><strong id="paseFecha" class="text-right text-aurora-rose">Sin elegir</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">Horario:</span><strong id="paseHora" class="text-right text-aurora-rose">Sin elegir</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">Duración aprox:</span><strong id="paseDuracion" class="text-right">0 min</strong></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">Retiro previo:</span><strong id="paseRetiro" class="text-right">No</strong></div>
+            </div>
+
+            <div id="paseServicios" class="space-y-1.5 text-xs min-h-[44px]">
+              <p class="text-stone-400 text-center py-2">Elige tus servicios en el Paso 1</p>
+            </div>
+
+            <div class="border-t-2 border-aurora-ink pt-3 flex items-center justify-between">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-stone-500">Total estimado</span>
+                <span class="text-[10px] text-stone-400">*Extras se cotizan aparte</span>
+              </div>
+              <span id="paseTotal" class="text-2xl font-extrabold text-aurora-rose price-num">$0 MXN</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            <button type="button" id="btnConfirmarCita" onclick="confirmarYAgendarCita()"
+              class="w-full bg-aurora-wa hover:bg-green-700 disabled:opacity-60 text-white font-extrabold text-xs py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Confirmar cita y enviar a WhatsApp</span>
+            </button>
+
+            <!-- Caja de recordatorio al celular (siempre disponible y resaltada tras agendar) -->
+            <div id="reminderBox" class="bg-aurora-blush border border-rose-200 rounded-2xl p-3 space-y-2">
+              <p class="text-[11px] font-extrabold text-aurora-wine text-center flex items-center justify-center gap-1.5">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-aurora-hot"></i>
+                <span>Activar recordatorio en mi celular</span>
+              </p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="abrirRecordatorioGoogleCalendar()"
+                  class="bg-white hover:bg-rose-50 border border-rose-200 text-aurora-ink font-bold text-[11px] py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-aurora-hot"></i>
+                  <span>Google Calendar</span>
+                </button>
+                <button type="button" onclick="descargarRecordatorioICS()"
+                  class="bg-white hover:bg-rose-50 border border-rose-200 text-aurora-ink font-bold text-[11px] py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="smartphone" class="w-3.5 h-3.5 text-aurora-wine"></i>
+                  <span>iPhone / Alarma</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" onclick="descargarPasePNG()"
+              class="w-full bg-aurora-ink hover:bg-stone-800 text-white font-bold text-xs py-3 rounded-2xl flex items-center justify-center gap-2 transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Descargar Pase de Cita (PNG)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ PARA CLIENTAS: ¿NO SABES QUÉ ESCOGER? + FOTO IA -->
+    <section id="dudas" class="reveal space-y-6 scroll-mt-20">
+      <div class="bg-gradient-to-br from-aurora-wine via-aurora-roseDark to-aurora-hot text-white rounded-[2rem] p-6 sm:p-10 shadow-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-[11px] font-bold">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Asesora IA con escaneo de foto
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">¿No sabes qué escoger, hermosa?</h2>
+            <p class="text-xs sm:text-sm text-rose-100 leading-relaxed">
+              Mándale una foto de tus uñas, pestañas, cejas, cabello o del diseño que te encantó a nuestra asistente virtual y la escanea al instante para recomendarte el servicio exacto de nuestro catálogo.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="abrirChatIA(true)"
+                class="bg-white text-aurora-wine hover:bg-rose-50 font-extrabold text-xs px-5 py-3.5 rounded-2xl shadow-md transition inline-flex items-center gap-2">
+                <i data-lucide="camera" class="w-4 h-4 text-aurora-hot"></i>
+                <span>Enviar foto para recomendación</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="abrirChatConPregunta('No sé si elegir Gelish en manos, Acrílicas lisas o Soft Gel, ¿qué me recomiendas?')"
+              class="text-left bg-white/12 hover:bg-white/20 backdrop-blur border border-white/20 rounded-2xl p-4 transition">
+              <span class="text-xl">💅</span>
+              <h3 class="font-extrabold text-sm mt-2">Uñas y pies</h3>
+              <p class="text-[11px] text-rose-100 mt-1">Gelish, acrílicas, soft gel, pedi express y pedispa deluxe.</p>
+            </button>
+
+            <button type="button" onclick="abrirChatConPregunta('¿Qué pestañas me recomiendas entre clásicas, híbridas, volumen o tendencia?')"
+              class="text-left bg-white/12 hover:bg-white/20 backdrop-blur border border-white/20 rounded-2xl p-4 transition">
+              <span class="text-xl">👁️</span>
+              <h3 class="font-extrabold text-sm mt-2">Mirada</h3>
+              <p class="text-[11px] text-rose-100 mt-1">Pestañas naturales, volumen, tendencia y cejas 4K.</p>
+            </button>
+
+            <button type="button" onclick="abrirChatConPregunta('¿Qué diferencia hay entre Botox capilar, Plex, Hyaluroplastia, Nanokeratina y Nanoplastia?')"
+              class="text-left bg-white/12 hover:bg-white/20 backdrop-blur border border-white/20 rounded-2xl p-4 transition">
+              <span class="text-xl">✨</span>
+              <h3 class="font-extrabold text-sm mt-2">Tratamientos</h3>
+              <p class="text-[11px] text-rose-100 mt-1">Opciones capilares para reparar, hidratar y alaciar tu cabello.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="faqContainer"></div>
+    </section>
+
+    <!-- CONTACTO, UBICACIÓN, HORARIOS Y REDES SOCIALES -->
+    <section id="contacto" class="reveal bg-white border border-rose-100 rounded-[2rem] p-6 sm:p-8 shadow-sm scroll-mt-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-4">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-aurora-rose">¿Lista para tu próxima cita?</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-ink">Estamos aquí para consentirte</h2>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-stone-600">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-aurora-rose shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-bold text-aurora-ink">Ubicación</p>
+                <p>C. Antonio de Mendoza 136, Virginia, 94294 Veracruz, Ver.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-aurora-rose shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-bold text-aurora-ink">Horario de atención (Hora Veracruz)</p>
+                <p>Lunes a viernes · 9:00 a.m. – 7:00 p.m.</p>
+                <p>Sábados · 8:00 a.m. – 3:00 p.m.</p>
+                <p>Domingos · Cerrado</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-aurora-rose shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-bold text-aurora-ink">WhatsApp directo</p>
+                <p>+52 1 229 133 5498</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=C.+Antonio+de+Mendoza+136,+Virginia,+94294+Veracruz,+Ver." target="_blank" rel="noopener noreferrer"
+              class="bg-aurora-ink hover:bg-stone-800 text-white text-xs font-extrabold px-5 py-3 rounded-xl inline-flex items-center gap-2 transition">
+              <i data-lucide="map" class="w-4 h-4 text-rose-300"></i>
+              <span>Ver ubicación en Google Maps ↗</span>
+            </a>
+            <button type="button" onclick="abrirWhatsAppHumano()"
+              class="bg-aurora-wa hover:bg-green-700 text-white text-xs font-extrabold px-5 py-3 rounded-xl inline-flex items-center gap-2 transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Escribir por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 bg-gradient-to-br from-aurora-blush via-white to-pink-50 border border-rose-200/80 rounded-3xl p-6 space-y-4 text-center">
+          <div class="w-24 h-16 mx-auto flex items-center justify-center">
+            <img id="contactLogoImg" alt="Aurora Beauty Bar" class="max-h-16 w-auto object-contain" />
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-serif text-2xl font-bold text-aurora-ink">Síguenos en redes</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">Mira nuestros últimos diseños, promociones y transformaciones reales del estudio.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            <a href="https://www.instagram.com/aurorabeautybar29/" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>Instagram · @aurorabeautybar29</span>
+            </a>
+
+            <a href="https://www.facebook.com/share/1CQMRxAjF9/" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-[#1877F2] hover:bg-[#1465D1] text-white text-xs font-extrabold shadow-sm transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              <span>Facebook · Aurora Beauty Bar</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@aurorabeautybar1" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-aurora-ink hover:bg-stone-800 text-white text-xs font-extrabold shadow-sm transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>TikTok · @aurorabeautybar1</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-6xl mx-auto px-4 mt-12 pt-6 border-t border-rose-200/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+    <p>© Aurora Beauty Bar by Valeria Fuentes • Tu belleza, tu estilo.</p>
+    <div class="flex items-center gap-4">
+      <a href="https://www.instagram.com/aurorabeautybar29/" target="_blank" rel="noopener noreferrer" class="hover:text-aurora-hot font-bold transition">Instagram</a>
+      <a href="https://www.facebook.com/share/1CQMRxAjF9/" target="_blank" rel="noopener noreferrer" class="hover:text-aurora-hot font-bold transition">Facebook</a>
+      <a href="https://www.tiktok.com/@aurorabeautybar1" target="_blank" rel="noopener noreferrer" class="hover:text-aurora-hot font-bold transition">TikTok</a>
+      <button type="button" onclick="abrirModalValeria()"
+        class="inline-flex items-center gap-1 text-stone-400 hover:text-aurora-wine font-semibold transition">
+        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+        <span>Modo Valeria</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE IA CON LA MASCOTA DE AURORA -->
+  <div id="aiChatBtn" class="fixed bottom-4 right-4 z-30 flex items-center gap-2.5 transition-all duration-300">
+    <button type="button" onclick="abrirChatIA()"
+      class="animate-bubble bg-white hover:bg-aurora-blush border border-rose-200 text-aurora-ink px-3.5 py-2 rounded-2xl rounded-br-sm shadow-xl text-left max-w-[190px] sm:max-w-[225px] transition">
+      <p class="text-[11px] font-extrabold text-aurora-wine leading-tight">¿No sabes qué escoger? ✨</p>
+      <p class="text-[10px] font-semibold text-stone-500 leading-tight mt-0.5">¡Te ayudo, hermosa! Mándame foto 💅</p>
+    </button>
+
+    <button type="button" onclick="abrirChatIA()" aria-label="Abrir Asistente IA de Aurora" class="relative group shrink-0 focus:outline-none">
+      <span class="star-bob-1 pointer-events-none absolute -top-2 -left-1 text-aurora-gold text-sm drop-shadow">✦</span>
+      <span class="star-bob-2 pointer-events-none absolute -top-1 -right-1 text-aurora-hot text-xs drop-shadow">✨</span>
+      <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full p-0.5 bg-gradient-to-tr from-aurora-hot via-amber-300 to-aurora-rose shadow-[0_10px_28px_rgba(236,28,122,0.45)] group-hover:scale-105 transition">
+        <div class="w-full h-full rounded-full bg-aurora-blush overflow-hidden border-2 border-white">
+          <img id="floatingMascotImg" alt="Asistente Aurora" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+      <span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow"></span>
+    </button>
+  </div>
+
+  <!-- BARRA FLOTANTE DE RESUMEN DE CITA -->
+  <div id="floatingSummary" class="fixed bottom-3 inset-x-3 z-30 hidden max-w-lg mx-auto anim-up">
+    <a href="#agendar" class="w-full bg-aurora-ink hover:bg-stone-800 text-white rounded-2xl px-4 py-3.5 shadow-2xl flex items-center justify-between transition">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="floatCount" class="bg-aurora-hot text-white px-2.5 py-1 rounded-xl text-xs font-extrabold price-num shrink-0">0</span>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-extrabold leading-tight truncate">Continuar con mi cita</p>
+          <p id="floatSub" class="text-[10px] text-rose-200 truncate">Elige tu horario disponible</p>
+        </div>
+      </div>
+      <span id="floatTotal" class="text-base font-extrabold text-rose-300 price-num shrink-0 ml-2">$0</span>
+    </a>
+  </div>
+
+  <!-- MODAL 1: ASISTENTE IA PARA CLIENTAS (TEXTO + ESCANEO DE FOTO) -->
+  <div id="aiChatModal" class="fixed inset-0 z-50 hidden bg-aurora-ink/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl h-[88dvh] sm:h-[630px] flex flex-col overflow-hidden shadow-2xl anim-up">
+
+      <div class="px-4 py-3.5 bg-gradient-to-r from-aurora-wine via-aurora-roseDark to-aurora-hot text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-white/20 border-2 border-white/60 overflow-hidden shrink-0">
+            <img id="chatMascotImg" alt="Aurora" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-sm leading-tight truncate">Aurora · Tu Asesora Virtual</h3>
+            <p class="text-[11px] text-rose-100 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 inline-block"></span> Escaneo de foto y asesoría 24/7
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="cerrarChatIA()" class="p-2 rounded-full hover:bg-white/20">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-aurora-cream">
+        <div class="bg-white border border-rose-100 rounded-2xl rounded-tl-sm p-3.5 text-xs text-stone-700 shadow-sm max-w-[92%] leading-relaxed">
+          ¡Hola, hermosa! 💖 Soy Aurora. Cuéntame qué te gustaría hacerte o <strong>mándame una foto</strong> (con el botón 📷 de abajo) de tus uñas, pestañas, cejas, cabello o de un diseño de inspiración; la escaneo y te recomiendo los servicios ideales de nuestro catálogo ✨
+        </div>
+      </div>
+
+      <div id="aiPhotoPreviewBar" class="hidden px-3 py-2 bg-aurora-blush border-t border-rose-200 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="aiPhotoThumb" alt="Vista previa" class="w-12 h-12 rounded-xl object-cover border border-rose-300 shrink-0" />
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-aurora-wine truncate">Foto lista para escanear ✨</p>
+            <p class="text-[10px] text-stone-500 truncate">Puedes agregar un comentario o enviarla directo</p>
+          </div>
+        </div>
+        <button type="button" onclick="limpiarFotoIA()" class="p-1.5 rounded-full bg-white text-stone-500 hover:text-red-600 border border-rose-200 shrink-0">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div class="px-3 py-2 bg-white border-t border-rose-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" onclick="document.getElementById('aiPhotoInput').click()" class="px-3 py-1.5 rounded-full bg-aurora-hot text-white text-[11px] font-bold shrink-0 inline-flex items-center gap-1">
+          📷 Subir foto
+        </button>
+        <button type="button" onclick="enviarPreguntaRapida('¿Qué precios manejan?')" class="px-3 py-1.5 rounded-full bg-aurora-blush hover:bg-rose-100 text-aurora-wine text-[11px] font-bold shrink-0">Precios</button>
+        <button type="button" onclick="enviarPreguntaRapida('¿Qué pestañas me recomiendas?')" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-bold shrink-0">Pestañas</button>
+        <button type="button" onclick="abrirWhatsAppHumano('Hola Valeria, vengo del chat de Aurora Beauty Bar y me gustaría atención personalizada 😊')" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold shrink-0">Hablar con Valeria</button>
+      </div>
+
+      <form onsubmit="enviarMensajeIA(event)" class="p-3 bg-white border-t border-rose-100 flex items-center gap-2 shrink-0">
+        <input type="file" id="aiPhotoInput" accept="image/*" class="hidden" onchange="manejarFotoSeleccionadaIA(event)" />
+        <button type="button" onclick="document.getElementById('aiPhotoInput').click()" title="Enviar foto para escanear"
+          class="bg-aurora-blush hover:bg-rose-100 text-aurora-hot border border-rose-200 p-3 rounded-xl transition shrink-0">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+        </button>
+        <input type="text" id="aiChatInput" placeholder="Pregúntame o manda una foto..."
+          class="flex-1 min-w-0 bg-aurora-cream focus:bg-white border border-rose-200 focus:border-aurora-rose rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        <button type="submit" id="aiChatSendBtn" class="bg-aurora-hot hover:bg-aurora-roseDark disabled:opacity-40 text-white p-3 rounded-xl shadow transition shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MODO VALERIA (LOGIN + PANEL + ASISTENTE DE VOZ + CERRAR DÍAS) -->
+  <div id="valeriaModal" class="fixed inset-0 z-50 hidden bg-aurora-ink/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl anim-up">
+
+      <div class="px-5 py-4 bg-gradient-to-r from-aurora-ink via-aurora-wine to-aurora-roseDark text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+            <i data-lucide="crown" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Modo Valeria · Panel de Agenda</h3>
+            <p class="text-[11px] text-rose-200 truncate">Control de citas (Hora Veracruz) + Asistente de Voz</p>
+          </div>
+        </div>
+        <button type="button" onclick="cerrarModalValeria()" class="p-2 rounded-full hover:bg-white/20">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PANTALLA A: ACCESO CON PIN -->
+      <div id="valeriaLoginView" class="p-6 sm:p-8 space-y-5 text-center">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-aurora-blush text-aurora-wine flex items-center justify-center">
+          <i data-lucide="lock-keyhole" class="w-8 h-8"></i>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-serif text-2xl font-bold text-aurora-ink">Acceso privado para Valeria</h4>
+          <p class="text-xs text-stone-500">Ingresa tu contraseña para ver las citas de hoy, usar el asistente de voz o cerrar días.</p>
+        </div>
+
+        <form onsubmit="iniciarSesionValeria(event)" class="max-w-xs mx-auto space-y-3">
+          <input type="password" id="valeriaPinInput" required placeholder="Ingresa tu PIN / Contraseña"
+            class="w-full text-center bg-aurora-cream border border-rose-200 focus:border-aurora-rose rounded-xl px-4 py-3 text-sm outline-none" />
+          <p id="valeriaLoginError" class="hidden text-xs font-bold text-red-600">Contraseña incorrecta. Intenta de nuevo.</p>
+          <button type="submit" id="btnValeriaLogin"
+            class="w-full bg-aurora-wine hover:bg-aurora-roseDark text-white font-extrabold text-xs py-3.5 rounded-xl shadow-md transition">
+            Entrar a mi agenda
+          </button>
+        </form>
+      </div>
+
+      <!-- PANTALLA B: DASHBOARD DE VALERIA -->
+      <div id="valeriaDashboardView" class="hidden flex-1 flex flex-col overflow-hidden">
+
+        <div class="p-4 sm:p-5 bg-gradient-to-br from-aurora-blush to-white border-b border-rose-100 shrink-0 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" id="btnMicValeria" onclick="activarVozValeria()"
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aurora-hot to-aurora-wine text-white shadow-lg flex items-center justify-center shrink-0 transition transform active:scale-95">
+                <i data-lucide="mic" class="w-6 h-6"></i>
+              </button>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-aurora-wine flex items-center gap-1.5">
+                  <span>Asistente de Voz de Valeria</span>
+                  <span id="voiceStatusPill" class="px-2 py-0.5 rounded-full bg-rose-100 text-aurora-roseDark text-[10px]">Listo</span>
+                </p>
+                <p id="voiceResponseText" class="text-xs text-stone-600 mt-0.5 leading-snug">
+                  Toca el micrófono y pregunta: <em>"¿Qué citas tengo hoy?"</em>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="btnMuteVoice" onclick="toggleSilenciarVoz()"
+                class="px-3 py-2 rounded-xl bg-white border border-rose-200 text-stone-600 hover:text-aurora-wine text-xs font-bold inline-flex items-center gap-1.5 transition">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span id="muteLabel">Voz activa</span>
+              </button>
+              <button type="button" onclick="cargarDatosAdmin()" title="Actualizar desde Google Sheets"
+                class="p-2 rounded-xl bg-white border border-rose-200 text-stone-600 hover:text-aurora-wine transition">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="procesarComandoVozValeria('¿Qué citas tengo hoy?')" class="px-3 py-1.5 rounded-full bg-white border border-rose-200 hover:border-aurora-rose text-[11px] font-bold text-aurora-wine shrink-0">🎙️ ¿Qué citas tengo hoy?</button>
+            <button type="button" onclick="procesarComandoVozValeria('¿Qué citas tengo mañana?')" class="px-3 py-1.5 rounded-full bg-white border border-rose-200 hover:border-aurora-rose text-[11px] font-bold text-stone-700 shrink-0">🎙️ ¿Citas de mañana?</button>
+            <button type="button" onclick="procesarComandoVozValeria('¿Cuánto llevo estimado hoy?')" class="px-3 py-1.5 rounded-full bg-white border border-rose-200 hover:border-aurora-rose text-[11px] font-bold text-stone-700 shrink-0">💰 ¿Cuánto llevo hoy?</button>
+          </div>
+        </div>
+
+        <div class="px-4 pt-3 bg-white border-b border-rose-100 flex items-center gap-2 shrink-0 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="cambiarTabValeria('hoy')" id="tabBtnHoy"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-extrabold border-b-2 border-aurora-rose text-aurora-wine shrink-0">
+            Citas de Hoy (<span id="countHoy">0</span>)
+          </button>
+          <button type="button" onclick="cambiarTabValeria('proximas')" id="tabBtnProximas"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-aurora-wine shrink-0">
+            Próximas (<span id="countProximas">0</span>)
+          </button>
+          <button type="button" onclick="cambiarTabValeria('bloquear')" id="tabBtnBloquear"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-aurora-wine shrink-0">
+            Cerrar Días
+          </button>
+        </div>
+
+        <div id="valeriaTabContent" class="flex-1 overflow-y-auto p-4 bg-aurora-cream space-y-3"></div>
+
+        <div class="px-4 py-2.5 bg-white border-t border-rose-100 flex items-center justify-between text-[11px] text-stone-500 shrink-0">
+          <span id="adminSyncInfo">Conectado a Google Sheets</span>
+          <button type="button" onclick="cerrarSesionValeria()" class="font-bold text-aurora-rose hover:underline">Cerrar sesión</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 right-4 z-[60] hidden bg-aurora-ink text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl max-w-[90vw] truncate">
+    Notificación
+  </div>
+
+  <script>
+    // =========================================================
+    // CONEXIÓN REAL A GOOGLE SHEETS + ZONA HORARIA VERACRUZ
+    // =========================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxfhUKKWlxTU11shWYrnkaEZlYC4lhJ21nLzH9FduqFfX1RzJNF4HX2ufKyAyx2Q9uI/exec";
+    const ZONA_VERACRUZ = "America/Mexico_City";
+
+    function rutasExactas(archivoExacto, fallbackUrl = "") {
+      const lista = [archivoExacto, `img/${archivoExacto}`];
+      if (!/\.(png|jpe?g|webp)$/i.test(archivoExacto)) {
+        const exts = [".png", ".jpg", ".jpeg", ".webp"];
+        const expandidas = [];
+        exts.forEach(ext => expandidas.push(`${archivoExacto}${ext}`));
+        exts.forEach(ext => expandidas.push(`img/${archivoExacto}${ext}`));
+        if (fallbackUrl) expandidas.push(fallbackUrl);
+        return expandidas;
+      }
+      if (fallbackUrl) lista.push(fallbackUrl);
+      return lista;
+    }
+
+    function aplicarImagenExacta(imgEl, archivoExacto, fallbackUrl = "") {
+      const rutas = rutasExactas(archivoExacto, fallbackUrl);
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx++;
+        if (idx < rutas.length) imgEl.src = rutas[idx];
+        else imgEl.onerror = null;
+      };
+      imgEl.src = rutas[0];
+    }
+
+    window._imgMap = {};
+    function imgAttr(idKey, archivoExacto, fallbackUrl = "") {
+      const rutas = rutasExactas(archivoExacto, fallbackUrl);
+      window._imgMap[idKey] = { rutas, idx: 0 };
+      return `src="${rutas[0]}" onerror="siguienteImg(this, '${idKey}')"`;
+    }
+    window.siguienteImg = function(el, key) {
+      const info = window._imgMap[key];
+      if (!info) return;
+      info.idx++;
+      if (info.idx < info.rutas.length) el.src = info.rutas[info.idx];
+      else el.onerror = null;
+    };
+
+    // =========================================================
+    // CONFIGURACIÓN CON TUS 44 ARCHIVOS EXACTOS
+    // =========================================================
+    const CONFIG = {
+      nombreNegocio: "Aurora Beauty Bar",
+      autora: "by Valeria Fuentes",
+      telefonoVisible: "+52 1 229 133 5498",
+      whatsapp: "5212291335498",
+      ubicacion: "C. Antonio de Mendoza 136, Virginia, 94294 Veracruz, Ver.",
+      horarioResumen: "Lunes a viernes de 9:00 a.m. a 7:00 p.m., sábados de 8:00 a.m. a 3:00 p.m. y domingos cerrado.",
+
+      archivoLogo: "aurora_logo.png",
+      archivoMascota: "mascota_de_aurora",
+
+      horariosEntreSemana: [
+        "09:00 AM", "10:30 AM", "12:00 PM", "01:30 PM",
+        "03:00 PM", "04:30 PM", "06:00 PM"
+      ],
+      horariosSabado: [
+        "08:00 AM", "09:30 AM", "11:00 AM", "12:30 PM", "02:00 PM"
+      ],
+
+      categoriasDestacadas: [
+        { titulo: "Uñas", img: "diseño_sencillo.jpg", filtro: "Uñas", emoji: "💅" },
+        { titulo: "Pedicure", img: "Pedispa_Deluxe.jpg", filtro: "Pedicure", emoji: "🦶" },
+        { titulo: "Cejas", img: "Cejas_4K.jpg", filtro: "Cejas", emoji: "✨" },
+        { titulo: "Pestañas", img: "wispy_volumen.jpg", filtro: "Pestañas tendencia", emoji: "👁️" },
+        { titulo: "Capilares", img: "Nanoplastia.jpg", filtro: "Tratamientos capilares", emoji: "💆‍♀️" }
+      ],
+
+      galeria: [
+        { titulo: "Soft Gel con diseño", img: "Soft_gel_con_diseño_sencillo.jpg" },
+        { titulo: "Manicura con Gelish", img: "Manicura_con_Gelish.jpg" },
+        { titulo: "Pestañas Wispy Volumen", img: "wispy_volumen.jpg" },
+        { titulo: "Cejas 4K", img: "Cejas_4K.jpg" },
+        { titulo: "Nanoplastia Capilar", img: "Nanoplastia.jpg" }
+      ],
+
+      categoriasOrden: [
+        "Todos",
+        "Uñas",
+        "Pedicure",
+        "Cejas",
+        "Tratamientos capilares",
+        "Pestañas naturales",
+        "Pestañas volumen",
+        "Pestañas tendencia",
+        "Otros servicios"
+      ],
+
+      servicios: [
+        // UÑAS (5)
+        { id: "u1", cat: "Uñas", nombre: "Gelish en manos", img: "Gelish_en_manos.jpg", desc: "Esmaltado semipermanente en uña natural con brillo duradero.", precio: 250, duracion: 45 },
+        { id: "u2", cat: "Uñas", nombre: "Manicura con Gelish", img: "Manicura_con_Gelish.jpg", desc: "Limpieza completa de cutícula, exfoliación ligera y esmaltado en gel.", precio: 300, duracion: 60 },
+        { id: "u3", cat: "Uñas", nombre: "Acrílicas lisas", img: "acrilica_lisas.jpg", desc: "Aplicación de uñas acrílicas en tono liso a elección.", precio: 380, duracion: 90 },
+        { id: "u4", cat: "Uñas", nombre: "Uñas con diseño sencillo", img: "diseño_sencillo.jpg", desc: "Aplicación de uñas con detalles minimalistas o francesas.", precio: 430, duracion: 100 },
+        { id: "u5", cat: "Uñas", nombre: "Soft Gel con diseño sencillo", img: "Soft_gel_con_diseño_sencillo.jpg", desc: "Extensión ligera de cobertura completa con diseño sencillo.", precio: 420, duracion: 80 },
+
+        // PEDICURE (4)
+        { id: "p1", cat: "Pedicure", nombre: "Pedi Express", img: "Pedi_Express.jpg", desc: "Limpieza rápida, corte, limado y esmaltado básico.", precio: 250, duracion: 40 },
+        { id: "p2", cat: "Pedicure", nombre: "Pedispa Deluxe", img: "Pedispa_Deluxe.jpg", desc: "Experiencia spa completa con exfoliación, mascarilla, masaje e hidratación.", precio: 380, duracion: 65 },
+        { id: "p3", cat: "Pedicure", nombre: "Gelish en pies", img: "Gelish_en_pies.jpg", desc: "Limpieza básica y esmaltado semipermanente de larga duración en pies.", precio: 240, duracion: 40 },
+        { id: "p4", cat: "Pedicure", nombre: "Acrípie liso", img: "Acrípie_liso.jpg", desc: "Reconstrucción y recubrimiento en acrílico para pies con acabado liso.", precio: 360, duracion: 70 },
+
+        // CEJAS (3)
+        { id: "c1", cat: "Cejas", nombre: "Depilación de cejas", img: "depilacion_de_cejas.jpg", desc: "Diseño y perfilado limpio acorde a la forma de tu rostro.", precio: 150, duracion: 25 },
+        { id: "c2", cat: "Cejas", nombre: "Laminado de cejas", img: "laminado_de_cejas.jpg", desc: "Alisado y fijación natural efecto peinado para mayor volumen.", precio: 400, duracion: 50 },
+        { id: "c3", cat: "Cejas", nombre: "Cejas 4K", img: "Cejas_4K.jpg", desc: "Diseño de alta definición, perfilado y pigmentación impecable.", precio: 350, duracion: 45 },
+
+        // TRATAMIENTOS CAPILARES (5)
+        { id: "tc1", cat: "Tratamientos capilares", nombre: "Botox capilar", img: "Botox_capilar.jpg", desc: "Reparación intensiva, brillo y control de frizz. Precio base según largo.", precio: 650, duracion: 90 },
+        { id: "tc2", cat: "Tratamientos capilares", nombre: "Plex capilar", img: "Plex_capilar.jpg", desc: "Reconstrucción de enlaces para cabello procesado o decolorado. Según largo.", precio: 550, duracion: 75 },
+        { id: "tc3", cat: "Tratamientos capilares", nombre: "Hyaluroplastia", img: "Hyaluroplastia.jpg", desc: "Hidratación profunda con ácido hialurónico y suavidad extrema. Según largo.", precio: 850, duracion: 120 },
+        { id: "tc4", cat: "Tratamientos capilares", nombre: "Nanokeratina", img: "Nanokeratina.jpg", desc: "Alisado nutritivo, sellado de cutícula y brillo espejo. Según largo.", precio: 950, duracion: 140 },
+        { id: "tc5", cat: "Tratamientos capilares", nombre: "Nanoplastia", img: "Nanoplastia.jpg", desc: "Alaciado orgánico progresivo con nutrición profunda. Precio según largo.", precio: 1100, duracion: 150 },
+
+        // PESTAÑAS NATURALES (4)
+        { id: "pn1", cat: "Pestañas naturales", nombre: "Lash Lifting", img: "lash_lifting.jpg", desc: "Rizado natural de tu propia pestaña con nutrición.", precio: 420, duracion: 60 },
+        { id: "pn2", cat: "Pestañas naturales", nombre: "Lifting Crown", img: "lifting_crown.jpg", desc: "Lifting avanzado de curvatura marcada y acabado premium.", precio: 480, duracion: 65 },
+        { id: "pn3", cat: "Pestañas naturales", nombre: "Pestañas Clásicas", img: "clasicas.jpg", desc: "Aplicación 1x1 para un efecto elegante y natural.", precio: 520, duracion: 100 },
+        { id: "pn4", cat: "Pestañas naturales", nombre: "Pestañas Híbridas", img: "hibridas.jpg", desc: "Equilibrio perfecto entre clásicas y abanicos suaves.", precio: 600, duracion: 115 },
+
+        // PESTAÑAS VOLUMEN (6)
+        { id: "pv1", cat: "Pestañas volumen", nombre: "Baby Volumen", img: "baby_volumen.jpg", desc: "Volumen sutil, ligero y esponjoso ideal para el día a día.", precio: 620, duracion: 115 },
+        { id: "pv2", cat: "Pestañas volumen", nombre: "Volumen Hawaiano", img: "volumen_hawaiano.jpg", desc: "Abanicos suaves con textura fresca y definida.", precio: 660, duracion: 120 },
+        { id: "pv3", cat: "Pestañas volumen", nombre: "Volumen Griego", img: "volumen_griego.jpg", desc: "Densidad media-alta con acabado estructurado y elegante.", precio: 700, duracion: 125 },
+        { id: "pv4", cat: "Pestañas volumen", nombre: "Queen Volumen", img: "queen_volumen.jpg", desc: "Máximo volumen, mirada profunda y súper tupida.", precio: 780, duracion: 135 },
+        { id: "pv5", cat: "Pestañas volumen", nombre: "Wispy Híbridas", img: "wispy_hibridas.jpg", desc: "Base híbrida con picos estilizados para un look texturizado.", precio: 680, duracion: 120 },
+        { id: "pv6", cat: "Pestañas volumen", nombre: "Wispy Volumen", img: "wispy_volumen.jpg", desc: "Base de volumen con picos marcados súper llamativos.", precio: 760, duracion: 130 },
+
+        // PESTAÑAS TENDENCIA (15)
+        { id: "pt1", cat: "Pestañas tendencia", nombre: "Efecto Rímel", img: "rimel.jpg", desc: "Acabado definido tipo máscara de pestañas recién aplicada.", precio: 620, duracion: 110 },
+        { id: "pt2", cat: "Pestañas tendencia", nombre: "Efecto Mojado", img: "mojado.jpg", desc: "Fibras cerradas con efecto wet look moderno y estilizado.", precio: 640, duracion: 115 },
+        { id: "pt3", cat: "Pestañas tendencia", nombre: "Efecto Foxy", img: "foxy.jpg", desc: "Alarga y rasga la mirada hacia las esquinas exteriores.", precio: 720, duracion: 125 },
+        { id: "pt4", cat: "Pestañas tendencia", nombre: "Efecto Eyeliner", img: "eyeliner.jpg", desc: "Base densa que simula un delineado perfecto sin maquillaje.", precio: 720, duracion: 125 },
+        { id: "pt5", cat: "Pestañas tendencia", nombre: "Espresso Lash", img: "espresso_lash.jpg", desc: "Tono café espresso cálido para suavizar e iluminar la mirada.", precio: 680, duracion: 120 },
+        { id: "pt6", cat: "Pestañas tendencia", nombre: "Efecto Kyle", img: "kyle.jpg", desc: "Diseño glam inspirado en picos estilizados tipo celebridad.", precio: 750, duracion: 130 },
+        { id: "pt7", cat: "Pestañas tendencia", nombre: "Ala de Ángel", img: "ala_de_angel.jpg", desc: "Acabado ligero, etéreo y abierto que resalta tu ojo.", precio: 680, duracion: 120 },
+        { id: "pt8", cat: "Pestañas tendencia", nombre: "Efecto Aura", img: "aura.jpg", desc: "Diseño exclusivo de la casa con equilibrio y suavidad.", precio: 740, duracion: 125 },
+        { id: "pt9", cat: "Pestañas tendencia", nombre: "Efecto Anime", img: "anime.jpg", desc: "Picos definidos y abiertos estilo muñeca / manga.", precio: 750, duracion: 130 },
+        { id: "pt10", cat: "Pestañas tendencia", nombre: "Super Anime", img: "super_anime.jpg", desc: "Versión más intensa y dramática del efecto anime.", precio: 800, duracion: 135 },
+        { id: "pt11", cat: "Pestañas tendencia", nombre: "Efecto Sakura", img: "sakura.jpg", desc: "Diseño delicado con picos suaves y aire romántico.", precio: 740, duracion: 125 },
+        { id: "pt12", cat: "Pestañas tendencia", nombre: "Efecto Comic", img: "comic.jpg", desc: "Picos marcados de alto contraste para una mirada expresiva.", precio: 760, duracion: 130 },
+        { id: "pt13", cat: "Pestañas tendencia", nombre: "Efecto Medusa", img: "medusa.jpg", desc: "Textura atrevida con largos alternados súper originales.", precio: 760, duracion: 130 },
+        { id: "pt14", cat: "Pestañas tendencia", nombre: "Efecto Bratz", img: "bratz.jpg", desc: "Volumen glamuroso y alargado para un look impactante.", precio: 790, duracion: 135 },
+        { id: "pt15", cat: "Pestañas tendencia", nombre: "Pop de Color", img: "pop_de_color.jpg", desc: "Toques de color vibrante integrados en tu set de pestañas.", precio: 720, duracion: 125 },
+
+        // OTROS SERVICIOS (1)
+        { id: "o1", cat: "Otros servicios", nombre: "Retiro", img: "retiro.jpg", desc: "Retiro cuidadoso de gelish, acrílico, soft gel o pestañas.", precio: 120, duracion: 30 }
+      ],
+
+      faqs: [
+        { q: "¿Cómo funciona el escaneo de foto con IA?", a: "Toca a Aurora abajo a la derecha, presiona el botón de cámara 📷 y sube una foto de tus uñas, pestañas, cejas, cabello o de un diseño que te gustó. La IA analiza tu foto y te recomienda servicios exactos de nuestro catálogo." },
+        { q: "¿Puedo activar un recordatorio en mi celular?", a: "Sí, al elegir o confirmar tu cita puedes tocar Google Calendar o iPhone / Alarma para que tu celular te notifique antes de tu cita con el día, hora y servicio." },
+        { q: "¿Los diseños elaborados de uñas ya están incluidos?", a: "Los precios base cubren tonos lisos o diseños sencillos. Los diseños elaborados, mano alzada o piedrería se cotizan por separado con Valeria por WhatsApp." },
+        { q: "¿Cómo se cotizan los tratamientos capilares?", a: "El costo final de Botox capilar, Plex, Hyaluroplastia, Nanokeratina o Nanoplastia depende del largo y volumen de tu cabello." }
+      ]
+    };
+
+    // =========================================================
+    // ESTADO GLOBAL
+    // =========================================================
+    let categoriaActiva = "Todos";
+    let seleccionados = new Set();
+    let semanaOffset = 0; // 0 = esta semana, 1 = próxima semana, hasta 3 (4 semanas)
+    const MAX_SEMANAS_ADELANTE = 3;
+    let fechaSeleccionada = null;
+    let horaSeleccionada = null;
+    let folioActual = "AUR-" + String(Date.now()).slice(-4);
+    let ultimaCitaConfirmada = null;
+
+    let ocupadosSheets = [];
+    let diasBloqueadosSheets = [];
+    let fotoIAPendiente = null;
+
+    let adminPinActivo = "";
+    let citasAdmin = [];
+    let tabValeriaActual = "hoy";
+    let vozSilenciada = false;
+    let escuchandoVoz = false;
+    let reconocimientoVoz = null;
+
+    // =========================================================
+    // UTILIDADES (HORA OFICIAL DE VERACRUZ)
+    // =========================================================
+    function obtenerFechaVeracruz(offsetDias = 0) {
+      const hoyVeracruz = new Intl.DateTimeFormat("en-CA", {
+        timeZone: ZONA_VERACRUZ,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+
+      const [y, m, d] = hoyVeracruz.split("-").map(Number);
+      const fechaObj = new Date(Date.UTC(y, m - 1, d + offsetDias, 12, 0, 0));
+      return {
+        iso: fechaObj.toISOString().split("T")[0],
+        dayOfWeek: fechaObj.getUTCDay(),
+        diaNum: fechaObj.getUTCDate(),
+        mesIdx: fechaObj.getUTCMonth()
+      };
+    }
+
+    function obtenerMinutosActualesVeracruz() {
+      const partes = new Intl.DateTimeFormat("en-GB", {
+        timeZone: ZONA_VERACRUZ,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(new Date());
+      const h = parseInt(partes.find(p => p.type === "hour")?.value || "0", 10);
+      const m = parseInt(partes.find(p => p.type === "minute")?.value || "0", 10);
+      return (h % 24) * 60 + m;
+    }
+
+    function obtenerHoyISO() { return obtenerFechaVeracruz(0).iso; }
+    function obtenerMananaISO() { return obtenerFechaVeracruz(1).iso; }
+    function formatMXN(n) { return "$" + Number(n || 0).toLocaleString("es-MX"); }
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function normalizarTexto(txt) {
+      return String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function horaAMinutos(horaStr) {
+      const m = String(horaStr || "").match(/(\d+):(\d+)\s*(AM|PM)/i);
+      if (!m) return 9999;
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      const ampm = m[3].toUpperCase();
+      if (ampm === "PM" && h !== 12) h += 12;
+      if (ampm === "AM" && h === 12) h = 0;
+      return h * 60 + min;
+    }
+    function esHoraPasadaHoy(fechaIso, horaStr) {
+      if (fechaIso !== obtenerHoyISO()) return false;
+      // 15 minutos de margen antes de la hora de la cita
+      return horaAMinutos(horaStr) <= (obtenerMinutosActualesVeracruz() + 15);
+    }
+    function diaTieneHorariosDisponibles(fechaIso, dayOfWeek) {
+      if (dayOfWeek === 0 || diasBloqueadosSheets.includes(fechaIso)) return false;
+      const horarios = dayOfWeek === 6 ? CONFIG.horariosSabado : CONFIG.horariosEntreSemana;
+      const todosOcupados = new Set([...ocupadosSheets, ...obtenerOcupadosLocales()]);
+      return horarios.some(h => !esHoraPasadaHoy(fechaIso, h) && !todosOcupados.has(`${fechaIso}_${h}`));
+    }
+    function obtenerOcupadosLocales() {
+      try { return JSON.parse(localStorage.getItem("aurora_ocupados_cache") || "[]"); }
+      catch { return []; }
+    }
+    function guardarOcupadoLocal(clave) {
+      const arr = obtenerOcupadosLocales();
+      if (!arr.includes(clave)) {
+        arr.push(clave);
+        localStorage.setItem("aurora_ocupados_cache", JSON.stringify(arr));
+      }
+    }
+
+    // =========================================================
+    // IDENTIDAD VISUAL
+    // =========================================================
+    function initIdentidadVisual() {
+      aplicarImagenExacta(document.getElementById("headerLogoImg"), CONFIG.archivoLogo);
+      aplicarImagenExacta(document.getElementById("contactLogoImg"), CONFIG.archivoLogo);
+      ["heroMascotImg", "floatingMascotImg", "chatMascotImg"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) aplicarImagenExacta(el, CONFIG.archivoMascota, CONFIG.archivoLogo);
+      });
+    }
+
+    // =========================================================
+    // SECCIONES PRINCIPALES
+    // =========================================================
+    function renderQuickCategories() {
+      document.getElementById("quickCategoryCards").innerHTML = CONFIG.categoriasDestacadas.map((c, i) => `
+        <button type="button" onclick="irACategoria('${c.filtro}')"
+          class="group bg-white border border-rose-100 hover:border-aurora-hot rounded-3xl p-2.5 shadow-sm hover:shadow-md transition text-center space-y-2">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-aurora-blush relative">
+            <img ${imgAttr("cat_" + i, c.img)} alt="${c.titulo}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/95 shadow flex items-center justify-center text-sm">${c.emoji}</span>
+          </div>
+          <p class="text-xs font-extrabold text-aurora-ink group-hover:text-aurora-hot transition pb-0.5">${c.titulo}</p>
+        </button>
+      `).join("");
+    }
+
+    function irACategoria(cat) {
+      categoriaActiva = cat;
+      renderCategorias();
+      renderServicios();
+      document.getElementById("servicios").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderGaleria() {
+      document.getElementById("galleryGrid").innerHTML = CONFIG.galeria.map((item, i) => `
+        <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-rose-50 border border-rose-100 shadow-sm">
+          <img ${imgAttr("gal_" + i, item.img)} alt="${item.titulo}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-aurora-ink/80 via-aurora-ink/25 to-transparent p-3 pt-8">
+            <p class="text-white text-xs font-bold leading-tight">${item.titulo}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFAQs() {
+      document.getElementById("faqContainer").innerHTML = CONFIG.faqs.map(f => `
+        <details class="group bg-white border border-rose-100 rounded-2xl p-4 shadow-xs open:border-aurora-hot transition">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-aurora-ink">
+            <span>${f.q}</span>
+            <span class="w-6 h-6 rounded-full bg-aurora-blush text-aurora-hot flex items-center justify-center shrink-0 transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="text-xs text-stone-600 leading-relaxed mt-2.5 pt-2.5 border-t border-rose-100">${f.a}</p>
+        </details>
+      `).join("");
+    }
+
+    async function cargarDisponibilidadSheets() {
+      const badge = document.getElementById("syncBadge");
+      try {
+        const res = await fetch(API_URL, { method: "GET" });
+        const data = await res.json();
+        if (data && data.ok) {
+          ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
+          diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
+          // Sheets manda: borra el respaldo local para liberar citas canceladas
+          localStorage.removeItem("aurora_ocupados_cache");
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Agenda en vivo (Hora Veracruz)</span>`;
+          generarFechas();
+          return;
+        }
+        throw new Error("Respuesta inválida");
+      } catch {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Modo respaldo local</span>`;
+        generarFechas();
+      }
+    }
+
+    function renderCategorias() {
+      document.getElementById("categoryPills").innerHTML = CONFIG.categoriasOrden.map(c => `
+        <button type="button" onclick="cambiarCategoria('${c}')"
+          class="px-4 py-2 rounded-full text-xs font-bold shrink-0 transition ${
+            c === categoriaActiva ? "bg-aurora-hot text-white shadow-md" : "bg-white text-stone-600 border border-rose-200/80 hover:border-aurora-hot"
+          }">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function cambiarCategoria(cat) {
+      categoriaActiva = cat;
+      renderCategorias();
+      renderServicios();
+    }
+
+    function renderServicios() {
+      const lista = CONFIG.servicios.filter(s => categoriaActiva === "Todos" || s.cat === categoriaActiva);
+      document.getElementById("servicesGrid").innerHTML = lista.map(s => {
+        const activo = seleccionados.has(s.id);
+        return `
+          <div onclick="toggleServicio('${s.id}')"
+            class="cursor-pointer bg-white rounded-2xl p-3.5 sm:p-4 border transition transform hover:-translate-y-0.5 flex items-center justify-between gap-3 shadow-xs ${
+              activo ? "border-aurora-hot ring-2 ring-rose-100 bg-aurora-blush/50" : "border-rose-100 hover:border-rose-300"
+            }">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl overflow-hidden bg-aurora-blush border border-rose-100 shrink-0">
+                <img ${imgAttr("srv_" + s.id, s.img)} alt="${s.nombre}" loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-aurora-hot">${s.cat}</span>
+                  <span class="text-[10px] font-semibold text-stone-400">• ${s.duracion} min</span>
+                </div>
+                <h4 class="font-bold text-sm text-aurora-ink leading-snug">${s.nombre}</h4>
+                <p class="text-xs text-stone-500 leading-relaxed line-clamp-2">${s.desc}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0 flex flex-col items-end gap-2">
+              <span class="text-base font-extrabold text-aurora-ink price-num">${formatMXN(s.precio)}</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold transition ${
+                activo ? "bg-aurora-hot text-white" : "bg-aurora-cream text-aurora-wine border border-rose-200"
+              }">
+                ${activo ? "✓ Elegido" : "+ Agregar"}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleServicio(id) {
+      if (seleccionados.has(id)) {
+        seleccionados.delete(id);
+      } else {
+        seleccionados.add(id);
+        const s = CONFIG.servicios.find(x => x.id === id);
+        if (s) showToast(`✓ ${s.nombre} agregado a tu cita`);
+      }
+      renderServicios();
+      actualizarPase();
+    }
+
+    function agregarServicioDesdeIA(id) {
+      if (!seleccionados.has(id)) {
+        seleccionados.add(id);
+        renderServicios();
+        actualizarPase();
+      }
+      const s = CONFIG.servicios.find(x => x.id === id);
+      showToast(`✓ ${s ? s.nombre : "Servicio"} agregado a tu cita`);
+    }
+
+    // =========================================================
+    // CALENDARIO POR SEMANAS + VALIDACIÓN DE HORAS PASADAS
+    // =========================================================
+    function cambiarSemana(delta) {
+      const nueva = semanaOffset + delta;
+      if (nueva < 0 || nueva > MAX_SEMANAS_ADELANTE) return;
+      semanaOffset = nueva;
+      fechaSeleccionada = null;
+      horaSeleccionada = null;
+      generarFechas();
+      actualizarPase();
+    }
+
+    function generarFechas() {
+      const diasSemana = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+      const meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const inicioOffset = semanaOffset * 7;
+      const fechas = [];
+
+      for (let i = 0; i < 7; i++) {
+        const offsetReal = inicioOffset + i;
+        const fv = obtenerFechaVeracruz(offsetReal);
+        const iso = fv.iso;
+        const dayOfWeek = fv.dayOfWeek;
+        const esDomingo = dayOfWeek === 0;
+        const bloqueadoAdmin = diasBloqueadosSheets.includes(iso);
+        const sinHorasHoy = offsetReal === 0 && !esDomingo && !bloqueadoAdmin && !diaTieneHorariosDisponibles(iso, dayOfWeek);
+        const cerrado = esDomingo || bloqueadoAdmin || sinHorasHoy;
+
+        let motivoCerrado = "Cerrado";
+        if (bloqueadoAdmin) motivoCerrado = "Cerrado";
+        else if (sinHorasHoy) motivoCerrado = "Finalizó";
+
+        fechas.push({
+          iso, dayOfWeek,
+          diaNom: offsetReal === 0 ? "Hoy" : diasSemana[dayOfWeek],
+          diaNum: fv.diaNum,
+          mes: meses[fv.mesIdx],
+          labelLarga: `${diasSemana[dayOfWeek]} ${fv.diaNum} ${meses[fv.mesIdx]}`,
+          cerrado,
+          motivoCerrado
+        });
+      }
+
+      // Etiqueta y botones de semana
+      const etiquetasSemana = ["Esta semana", "Próxima semana", "En 2 semanas", "En 3 semanas"];
+      const rangoTxt = `${fechas[0].diaNum} ${fechas[0].mes} – ${fechas[6].diaNum} ${fechas[6].mes}`;
+      document.getElementById("weekRangeLabel").textContent = `${etiquetasSemana[semanaOffset] || "Semana"} (${rangoTxt})`;
+      document.getElementById("btnPrevWeek").disabled = semanaOffset === 0;
+      document.getElementById("btnNextWeek").disabled = semanaOffset >= MAX_SEMANAS_ADELANTE;
+
+      // Mantener o elegir el primer día disponible de esta semana
+      if (!fechaSeleccionada || !fechas.some(f => f.iso === fechaSeleccionada.iso && !f.cerrado)) {
+        fechaSeleccionada = fechas.find(f => !f.cerrado) || null;
+        horaSeleccionada = null;
+      }
+
+      document.getElementById("datesContainer").innerHTML = fechas.map(f => {
+        const act = fechaSeleccionada && fechaSeleccionada.iso === f.iso;
+        if (f.cerrado) {
+          return `
+            <div class="rounded-2xl py-2.5 px-1 text-center bg-stone-100 text-stone-400 border border-stone-200 opacity-65 select-none">
+              <p class="text-[10px] font-bold uppercase truncate">${f.diaNom}</p>
+              <p class="text-base sm:text-lg font-extrabold leading-tight price-num">${f.diaNum}</p>
+              <p class="text-[9px] font-bold truncate">${f.motivoCerrado}</p>
+            </div>
+          `;
+        }
+        return `
+          <button type="button" onclick='seleccionarFecha(${JSON.stringify(f)})'
+            class="rounded-2xl py-2.5 px-1 text-center border transition ${
+              act ? "bg-aurora-hot text-white border-aurora-hot shadow-md scale-[1.02]" : "bg-aurora-cream text-aurora-ink border-rose-200/80 hover:border-aurora-hot"
+            }">
+            <p class="text-[10px] font-bold uppercase truncate ${act ? "text-rose-100" : "text-stone-500"}">${f.diaNom}</p>
+            <p class="text-base sm:text-lg font-extrabold leading-tight price-num">${f.diaNum}</p>
+            <p class="text-[10px] font-semibold truncate ${act ? "text-rose-100" : "text-stone-500"}">${f.mes}</p>
+          </button>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+      renderHorarios();
+    }
+
+    function seleccionarFecha(f) {
+      fechaSeleccionada = f;
+      horaSeleccionada = null;
+      generarFechas();
+      actualizarPase();
+    }
+
+    function renderHorarios() {
+      const container = document.getElementById("timesContainer");
+      const labelEl = document.getElementById("selectedDayLabel");
+
+      if (!fechaSeleccionada) {
+        labelEl.textContent = "sin días disponibles esta semana";
+        container.innerHTML = `<p class="col-span-full text-xs text-stone-500">Todos los días de esta semana están cerrados. Toca <strong>Próxima semana →</strong> para ver más fechas.</p>`;
+        return;
+      }
+
+      labelEl.textContent = `${fechaSeleccionada.labelLarga} (${fechaSeleccionada.dayOfWeek === 6 ? "8:00 a.m. – 3:00 p.m." : "9:00 a.m. – 7:00 p.m."})`;
+      const horariosDelDia = fechaSeleccionada.dayOfWeek === 6 ? CONFIG.horariosSabado : CONFIG.horariosEntreSemana;
+      const todosOcupados = new Set([...ocupadosSheets, ...obtenerOcupadosLocales()]);
+
+      // Si la hora seleccionada ya pasó mientras veía la página, limpiarla
+      if (horaSeleccionada && esHoraPasadaHoy(fechaSeleccionada.iso, horaSeleccionada)) {
+        horaSeleccionada = null;
+      }
+
+      container.innerHTML = horariosDelDia.map(hora => {
+        const clave = `${fechaSeleccionada.iso}_${hora}`;
+        const ocupado = todosOcupados.has(clave);
+        const pasada = esHoraPasadaHoy(fechaSeleccionada.iso, hora);
+        const activo = horaSeleccionada === hora;
+
+        if (ocupado || pasada) {
+          return `
+            <button type="button" disabled
+              class="py-2.5 px-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-400 border border-stone-200 cursor-not-allowed flex flex-col items-center justify-center leading-tight">
+              <span class="line-through price-num">${hora}</span>
+              <span class="text-[9px] uppercase tracking-wider mt-0.5 text-stone-400">${ocupado ? "Ocupado" : "Pasado"}</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" onclick="seleccionarHora('${hora}')"
+            class="py-3 px-2 rounded-xl text-xs font-extrabold border transition price-num ${
+              activo ? "bg-aurora-ink text-white border-aurora-ink shadow-md" : "bg-white text-aurora-ink border-rose-200 hover:border-aurora-hot hover:bg-aurora-blush/50"
+            }">
+            ${hora}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function seleccionarHora(hora) {
+      if (esHoraPasadaHoy(fechaSeleccionada.iso, hora)) {
+        showToast("Esa hora ya pasó. Elige un horario disponible.");
+        renderHorarios();
+        return;
+      }
+      horaSeleccionada = hora;
+      renderHorarios();
+      actualizarPase();
+    }
+
+    // =========================================================
+    // PASE DE CITA, CONFIRMACIÓN Y RECORDATORIO AL CELULAR
+    // =========================================================
+    function obtenerResumen() {
+      const items = CONFIG.servicios.filter(s => seleccionados.has(s.id));
+      const total = items.reduce((acc, s) => acc + s.precio, 0);
+      const duracion = items.reduce((acc, s) => acc + s.duracion, 0);
+      return { items, total, duracion };
+    }
+
+    function actualizarPase() {
+      const { items, total, duracion } = obtenerResumen();
+      const nombre = document.getElementById("cliNombre").value.trim() || "—";
+      const retiro = document.getElementById("cliRetiro").value;
+
+      document.getElementById("paseFolio").textContent = `Folio: ${folioActual}`;
+      document.getElementById("paseNombre").textContent = nombre;
+      document.getElementById("paseFecha").textContent = fechaSeleccionada ? fechaSeleccionada.labelLarga : "Sin elegir";
+      document.getElementById("paseHora").textContent = horaSeleccionada || "Sin elegir";
+      document.getElementById("paseDuracion").textContent = duracion > 0 ? `${duracion} min` : "0 min";
+      document.getElementById("paseRetiro").textContent = retiro;
+      document.getElementById("paseTotal").textContent = `${formatMXN(total)} MXN`;
+
+      const listEl = document.getElementById("paseServicios");
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-stone-400 text-center py-2">Elige tus servicios en el Paso 1</p>`;
+      } else {
+        listEl.innerHTML = items.map(it => `
+          <div class="flex justify-between gap-2">
+            <span class="truncate">• ${it.nombre}</span>
+            <span class="font-bold price-num shrink-0">${formatMXN(it.precio)}</span>
+          </div>
+        `).join("");
+      }
+
+      const bar = document.getElementById("floatingSummary");
+      const aiBtn = document.getElementById("aiChatBtn");
+      if (items.length > 0) {
+        bar.classList.remove("hidden");
+        document.getElementById("floatCount").textContent = items.length;
+        document.getElementById("floatTotal").textContent = formatMXN(total);
+        document.getElementById("floatSub").textContent = horaSeleccionada
+          ? `${fechaSeleccionada.labelLarga} • ${horaSeleccionada} — Ir a confirmar`
+          : "Toca aquí para elegir horario";
+        bar.querySelector("a").setAttribute("href", horaSeleccionada ? "#confirmar" : "#agendar");
+        aiBtn.style.bottom = "5.8rem";
+      } else {
+        bar.classList.add("hidden");
+        aiBtn.style.bottom = "1rem";
+      }
+    }
+
+    function obtenerDatosParaRecordatorio() {
+      if (ultimaCitaConfirmada) return ultimaCitaConfirmada;
+      const { items, duracion } = obtenerResumen();
+      if (items.length === 0 || !fechaSeleccionada || !horaSeleccionada) return null;
+      return {
+        fechaIso: fechaSeleccionada.iso,
+        hora: horaSeleccionada,
+        duracion: duracion || 60,
+        servicios: items.map(i => i.nombre).join(", "),
+        folio: folioActual
+      };
+    }
+
+    function construirFechasCalendario(fechaIso, horaStr, duracionMin) {
+      const [y, m, d] = fechaIso.split("-").map(Number);
+      const minsInicio = horaAMinutos(horaStr);
+      const hIni = Math.floor(minsInicio / 60);
+      const mIni = minsInicio % 60;
+      const minsFin = minsInicio + Math.max(30, Number(duracionMin || 60));
+      const hFin = Math.floor(minsFin / 60);
+      const mFin = minsFin % 60;
+      const pad = n => String(n).padStart(2, "0");
+      return {
+        start: `${y}${pad(m)}${pad(d)}T${pad(hIni)}${pad(mIni)}00`,
+        end: `${y}${pad(m)}${pad(d)}T${pad(hFin)}${pad(mFin)}00`
+      };
+    }
+
+    function abrirRecordatorioGoogleCalendar() {
+      const datos = obtenerDatosParaRecordatorio();
+      if (!datos) {
+        showToast("Elige servicio, fecha y hora primero");
+        return;
+      }
+      const { start, end } = construirFechasCalendario(datos.fechaIso, datos.hora, datos.duracion);
+      const titulo = `Cita Aurora Beauty Bar (${datos.servicios})`;
+      const detalles = `Folio: ${datos.folio}\nServicios: ${datos.servicios}\nWhatsApp Aurora: ${CONFIG.telefonoVisible}\n¡Te esperamos en Aurora Beauty Bar!`;
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${start}/${end}&ctz=${encodeURIComponent(ZONA_VERACRUZ)}&details=${encodeURIComponent(detalles)}&location=${encodeURIComponent(CONFIG.ubicacion)}`;
+      window.open(url, "_blank");
+    }
+
+    function descargarRecordatorioICS() {
+      const datos = obtenerDatosParaRecordatorio();
+      if (!datos) {
+        showToast("Elige servicio, fecha y hora primero");
+        return;
+      }
+      const { start, end } = construirFechasCalendario(datos.fechaIso, datos.hora, datos.duracion);
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Aurora Beauty Bar//Citas//ES",
+        "BEGIN:VEVENT",
+        `UID:${datos.folio}@aurorabeautybar`,
+        `DTSTART;TZID=${ZONA_VERACRUZ}:${start}`,
+        `DTEND;TZID=${ZONA_VERACRUZ}:${end}`,
+        `SUMMARY:Cita Aurora Beauty Bar - ${datos.servicios}`,
+        `DESCRIPTION:Folio: ${datos.folio} | Servicios: ${datos.servicios} | WhatsApp: ${CONFIG.telefonoVisible}`,
+        `LOCATION:${CONFIG.ubicacion}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT2H",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Recordatorio: tienes cita en Aurora Beauty Bar en 2 horas",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Recordatorio: mañana tienes cita en Aurora Beauty Bar",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Recordatorio_Aurora_${datos.folio}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("✓ Recordatorio descargado (ábrelo para activar las alarmas)");
+    }
+
+    function validarFormularioCita() {
+      const { items } = obtenerResumen();
+      if (items.length === 0) {
+        showToast("Elige al menos un servicio primero");
+        document.getElementById("servicios").scrollIntoView({ behavior: "smooth" });
+        return false;
+      }
+      if (!fechaSeleccionada || !horaSeleccionada) {
+        showToast("Selecciona fecha y horario disponible");
+        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+        return false;
+      }
+      if (esHoraPasadaHoy(fechaSeleccionada.iso, horaSeleccionada)) {
+        showToast("Esa hora ya pasó. Selecciona un horario disponible.");
+        renderHorarios();
+        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+        return false;
+      }
+      if (!document.getElementById("cliNombre").value.trim()) {
+        showToast("Por favor escribe tu nombre");
+        document.getElementById("cliNombre").focus();
+        return false;
+      }
+      if (!document.getElementById("cliTelefono").value.trim()) {
+        showToast("Por favor escribe tu número de WhatsApp");
+        document.getElementById("cliTelefono").focus();
+        return false;
+      }
+      return true;
+    }
+
+    async function confirmarYAgendarCita() {
+      if (!validarFormularioCita()) return;
+
+      const btn = document.getElementById("btnConfirmarCita");
+      const { items, total, duracion } = obtenerResumen();
+      const nombre = document.getElementById("cliNombre").value.trim();
+      const telefono = document.getElementById("cliTelefono").value.trim();
+      const retiro = document.getElementById("cliRetiro").value;
+      const notas = document.getElementById("cliNotas").value.trim();
+      const serviciosTxt = items.map(i => i.nombre).join(", ");
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Registrando cita en agenda...</span>`;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "agendarCita",
+            folio: folioActual,
+            fecha: fechaSeleccionada.iso,
+            hora: horaSeleccionada,
+            clienta: nombre,
+            telefono,
+            servicios: serviciosTxt,
+            duracion,
+            retiro,
+            notas,
+            total
+          })
+        });
+        const data = await res.json();
+
+        if (!data.ok) {
+          showToast(data.error || "Ese horario ya fue ocupado. Elige otro.");
+          await cargarDisponibilidadSheets();
+          btn.disabled = false;
+          btn.innerHTML = `<i data-lucide="message-circle" class="w-4 h-4"></i><span>Confirmar cita y enviar a WhatsApp</span>`;
+          lucide.createIcons();
+          return;
+        }
+        if (data.folio) folioActual = data.folio;
+      } catch {
+        showToast("Sin conexión a Sheets, enviando resumen a WhatsApp...");
+      }
+
+      // Guardamos los datos confirmados para que los botones de recordatorio sigan funcionando tras confirmar
+      ultimaCitaConfirmada = {
+        fechaIso: fechaSeleccionada.iso,
+        hora: horaSeleccionada,
+        duracion,
+        servicios: serviciosTxt,
+        folio: folioActual
+      };
+
+      const clave = `${fechaSeleccionada.iso}_${horaSeleccionada}`;
+      ocupadosSheets.push(clave);
+      guardarOcupadoLocal(clave);
+      renderHorarios();
+      actualizarPase();
+
+      let msg = `✨ *SOLICITUD DE CITA — AURORA BEAUTY BAR*\n`;
+      msg += `Folio: *${folioActual}*\n`;
+      msg += `━━━━━━━━━━━━━━━━━━\n`;
+      msg += `👤 *Clienta:* ${nombre}\n`;
+      msg += `📱 *WhatsApp:* ${telefono}\n`;
+      msg += `📅 *Fecha:* ${fechaSeleccionada.labelLarga} (${fechaSeleccionada.iso})\n`;
+      msg += `⏰ *Horario:* ${horaSeleccionada} (${duracion} min aprox)\n`;
+      msg += `💅 *Retiro previo:* ${retiro}\n`;
+      if (notas) msg += `📝 *Notas / Diseño:* ${notas}\n`;
+      msg += `━━━━━━━━━━━━━━━━━━\n`;
+      msg += `💖 *SERVICIOS:*\n`;
+      items.forEach(it => { msg += `• ${it.nombre} — ${formatMXN(it.precio)}\n`; });
+      msg += `━━━━━━━━━━━━━━━━━━\n`;
+      msg += `💰 *Total estimado:* ${formatMXN(total)} MXN\n\n`;
+      msg += `¡Hola Valeria! Ya aparté mi espacio desde tu página web, ¿me confirmas por favor? 😊`;
+
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+      showToast("✓ ¡Cita registrada! Puedes activar tu recordatorio abajo.");
+
+      // Resaltar caja de recordatorio
+      document.getElementById("reminderBox").classList.add("ring-2", "ring-aurora-hot");
+
+      folioActual = "AUR-" + String(Date.now()).slice(-4);
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="message-circle" class="w-4 h-4"></i><span>Confirmar cita y enviar a WhatsApp</span>`;
+      lucide.createIcons();
+    }
+
+    async function descargarPasePNG() {
+      if (!validarFormularioCita()) return;
+      try {
+        const canvas = await html2canvas(document.getElementById("paseVisual"), { scale: 2, backgroundColor: "#ffffff" });
+        const link = document.createElement("a");
+        link.download = `Pase_Aurora_${folioActual}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("✓ Pase de Cita descargado en PNG");
+      } catch {
+        showToast("No se pudo generar la imagen PNG");
+      }
+    }
+
+    function abrirWhatsAppHumano(texto = "") {
+      const msg = texto || `Hola Valeria, vengo de la página de Aurora Beauty Bar y tengo una consulta 😊`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // =========================================================
+    // ASISTENTE IA PARA CLIENTAS (ESCANEO REAL DE FOTO)
+    // =========================================================
+    function construirDisponibilidadIA() {
+      const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      const ocupados = new Set([...ocupadosSheets, ...obtenerOcupadosLocales()]);
+      const lineas = [];
+      for (let i = 0; i < 14; i++) {
+        const f = obtenerFechaVeracruz(i);
+        const nombre = `${dias[f.dayOfWeek]} ${f.iso}`;
+        if (f.dayOfWeek === 0 || diasBloqueadosSheets.includes(f.iso)) {
+          lineas.push(`${nombre}: cerrado`);
+          continue;
+        }
+        const horarios = f.dayOfWeek === 6 ? CONFIG.horariosSabado : CONFIG.horariosEntreSemana;
+        const reservados = horarios.filter(h => ocupados.has(`${f.iso}_${h}`));
+        const libres = horarios.filter(h => !ocupados.has(`${f.iso}_${h}`) && !esHoraPasadaHoy(f.iso, h));
+        lineas.push(`${nombre}: ya registradas [${reservados.join(", ") || "ninguna"}]; libres [${libres.join(", ") || "ninguno"}]`);
+      }
+      return lineas.join("\n");
+    }
+
+    function construirSystemPromptAurora() {
+      const lista = CONFIG.servicios.map(s => `- ${s.nombre} (${s.cat}): $${s.precio} MXN (${s.duracion} min). ${s.desc}`).join("\n");
+      return `Eres Aurora, la asesora de belleza de Aurora Beauty Bar by Valeria Fuentes en Veracruz. Habla de forma cálida, amable, cercana y natural en español de México.
+
+Datos oficiales del estudio:
+- Ubicación: ${CONFIG.ubicacion}
+- Horarios: ${CONFIG.horarioResumen}
+- WhatsApp directo de Valeria: ${CONFIG.telefonoVisible}
+- Políticas: Atención únicamente con cita previa. Diseños elaborados de uñas se cotizan por separado. Los tratamientos capilares dependen del largo del cabello.
+
+Catálogo OFICIAL y ÚNICO de servicios (NO inventes servicios fuera de esta lista):
+${lista}
+
+AGENDA DE LOS PRÓXIMOS 14 DÍAS (hoy es ${obtenerHoyISO()}). Úsala si preguntan por citas o horarios; nunca des nombres ni datos de otras clientas:
+${construirDisponibilidadIA()}
+
+INSTRUCCIONES IMPORTANTES AL ANALIZAR UNA FOTO:
+1. Primero describe brevemente qué ves realmente en la foto (ej. uñas naturales con desgaste o restos de material, extensión acrílica, pies, cejas, pestañas, cabello con frizz/maltratado, o un diseño de referencia).
+2. Si la foto NO muestra uñas, pies, cejas, pestañas, rostro ni cabello, dilo con amabilidad y pídele que suba una foto clara de lo que quiere hacerse o de su diseño de inspiración.
+3. Si SÍ es de belleza, recomienda de 1 a 3 servicios EXACTOS del catálogo oficial de arriba usando exactamente su nombre del catálogo, explica por qué le quedarían bien según lo que observaste en la foto e indica sus precios base.
+4. Si requiere cotización exacta por diseño complejo o largo de cabello, o si te preguntan algo que no está en los datos, invítala a escribir directo a Valeria al ${CONFIG.telefonoVisible}.`;
+    }
+
+    function abrirChatIA(abrirCamara = false) {
+      document.getElementById("aiChatModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+      if (abrirCamara) setTimeout(() => document.getElementById("aiPhotoInput").click(), 180);
+      else setTimeout(() => document.getElementById("aiChatInput").focus(), 120);
+    }
+
+    function abrirChatConPregunta(pregunta) {
+      abrirChatIA(false);
+      enviarPreguntaRapida(pregunta);
+    }
+
+    function cerrarChatIA() {
+      document.getElementById("aiChatModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function enviarPreguntaRapida(texto) {
+      document.getElementById("aiChatInput").value = texto;
+      enviarMensajeIA({ preventDefault: () => {} });
+    }
+
+    function manejarFotoSeleccionadaIA(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1280;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          fotoIAPendiente = {
+            base64: dataUrl.split(",")[1],
+            dataUrl,
+            mimeType: "image/jpeg"
+          };
+
+          document.getElementById("aiPhotoThumb").src = dataUrl;
+          document.getElementById("aiPhotoPreviewBar").classList.remove("hidden");
+          lucide.createIcons();
+          document.getElementById("aiChatInput").focus();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function limpiarFotoIA() {
+      fotoIAPendiente = null;
+      document.getElementById("aiPhotoInput").value = "";
+      document.getElementById("aiPhotoPreviewBar").classList.add("hidden");
+    }
+
+    function agregarBurbujaIA(texto, esUsuario, opciones = {}) {
+      const { escalarHumano = false, consultaOrig = "", fotoDataUrl = "", serviciosSugeridos = [] } = opciones;
+      const box = document.getElementById("aiChatMessages");
+      const div = document.createElement("div");
+
+      if (esUsuario) {
+        div.className = "ml-auto bg-aurora-ink text-white rounded-2xl rounded-tr-sm p-3 text-xs shadow-sm max-w-[85%] whitespace-pre-line leading-relaxed space-y-2";
+        if (fotoDataUrl) {
+          const img = document.createElement("img");
+          img.src = fotoDataUrl;
+          img.alt = "Foto enviada";
+          img.className = "w-full max-h-48 object-cover rounded-xl border border-white/20";
+          div.appendChild(img);
+        }
+        if (texto) {
+          const p = document.createElement("div");
+          p.textContent = texto;
+          div.appendChild(p);
+        }
+      } else {
+        div.className = "bg-white border border-rose-100 rounded-2xl rounded-tl-sm p-3.5 text-xs text-stone-700 shadow-sm max-w-[92%] whitespace-pre-line leading-relaxed space-y-2.5";
+        div.innerHTML = `<div>${escapeHTML(texto)}</div>`;
+
+        if (serviciosSugeridos.length > 0) {
+          const sugWrap = document.createElement("div");
+          sugWrap.className = "flex flex-wrap gap-1.5 pt-1";
+          sugWrap.innerHTML = serviciosSugeridos.map(s => `
+            <button type="button" onclick="agregarServicioDesdeIA('${s.id}')"
+              class="px-2.5 py-1.5 rounded-xl bg-aurora-blush hover:bg-rose-100 border border-rose-200 text-aurora-wine text-[11px] font-extrabold transition">
+              + ${escapeHTML(s.nombre)} (${formatMXN(s.precio)})
+            </button>
+          `).join("");
+          div.appendChild(sugWrap);
+        }
+
+        if (escalarHumano) {
+          const msgWa = consultaOrig
+            ? `Hola Valeria, te escribo desde Aurora Beauty Bar: "${consultaOrig}"`
+            : `Hola Valeria, vengo del chat de Aurora Beauty Bar y me gustaría cotizar / recibir atención directa 😊`;
+          const a = document.createElement("div");
+          a.innerHTML = `
+            <a href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgWa)}" target="_blank"
+              class="inline-flex items-center gap-1.5 bg-aurora-wa hover:bg-green-700 text-white font-extrabold text-[11px] px-3.5 py-2 rounded-xl shadow transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>WhatsApp directo: ${CONFIG.telefonoVisible}</span>
+            </a>
+          `;
+          div.appendChild(a);
+        }
+      }
+
+      box.appendChild(div);
+      lucide.createIcons();
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function mostrarEscribiendoIA(conFoto = false) {
+      const box = document.getElementById("aiChatMessages");
+      const div = document.createElement("div");
+      div.className = "bg-white border border-rose-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm inline-flex items-center gap-2 text-[11px] font-semibold text-aurora-wine";
+      div.innerHTML = `
+        <span class="inline-flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-aurora-hot dot-1"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-aurora-hot dot-2"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-aurora-hot dot-3"></span>
+        </span>
+        <span>${conFoto ? "Escaneando tu foto..." : "Escribiendo..."}</span>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function detectarServiciosEnTexto(texto) {
+      const q = normalizarTexto(texto);
+      return CONFIG.servicios.filter(s => q.includes(normalizarTexto(s.nombre))).slice(0, 4);
+    }
+
+    function generarRespuestaTextoLocal(msgOriginal) {
+      const q = normalizarTexto(msgOriginal).trim();
+
+      if (q.includes("valeria") || q.includes("persona") || q.includes("whatsapp") || q.includes("telefono") || q.includes("numero")) {
+        return {
+          texto: `¡Claro que sí, hermosa! Para platicar directo con Valeria escríbenos al ${CONFIG.telefonoVisible} y con todo gusto te atendemos 💖`,
+          escalar: true,
+          sugeridos: []
+        };
+      }
+      if (q.includes("pestana") || q.includes("lash") || q.includes("volumen") || q.includes("wispy") || q.includes("foxy") || q.includes("anime")) {
+        return {
+          texto: `Tenemos opciones hermosas de pestañas 👁️✨:\n• Naturales: Lash Lifting ($420), Lifting Crown ($480), Clásicas ($520), Híbridas ($600).\n• Volumen: Baby Volumen ($620), Hawaiano ($660), Griego ($700), Queen Volumen ($780), Wispy Híbridas ($680), Wispy Volumen ($760).\n• Tendencia: Rímel, Mojado, Foxy, Eyeliner, Espresso Lash, Kyle, Ala de Ángel, Aura, Anime, Super Anime, Sakura, Comic, Medusa, Bratz y Pop de Color.`,
+          escalar: false,
+          sugeridos: CONFIG.servicios.filter(s => ["pn3", "pv6", "pt3"].includes(s.id))
+        };
+      }
+      if (q.includes("una") || q.includes("acrilic") || q.includes("soft gel") || q.includes("gelish")) {
+        return {
+          texto: `En uñas manejamos 💅:\n• Gelish en manos ($250)\n• Manicura con Gelish ($300)\n• Acrílicas lisas ($380)\n• Uñas con diseño sencillo ($430)\n• Soft Gel con diseño sencillo ($420)\n\nDiseños elaborados se cotizan directo con Valeria al ${CONFIG.telefonoVisible}.`,
+          escalar: false,
+          sugeridos: CONFIG.servicios.filter(s => ["u1", "u2", "u3", "u5"].includes(s.id))
+        };
+      }
+      if (q.includes("cabello") || q.includes("capilar") || q.includes("keratina") || q.includes("botox") || q.includes("plex") || q.includes("nanoplastia") || q.includes("hyaluroplastia")) {
+        return {
+          texto: `En tratamientos capilares tenemos ✨:\n• Plex capilar (desde $550)\n• Botox capilar (desde $650)\n• Hyaluroplastia (desde $850)\n• Nanokeratina (desde $950)\n• Nanoplastia (desde $1,100)\n\nEl costo exacto depende del largo de tu cabello; puedes confirmarlo con Valeria al ${CONFIG.telefonoVisible}.`,
+          escalar: true,
+          sugeridos: CONFIG.servicios.filter(s => ["tc1", "tc2", "tc5"].includes(s.id))
+        };
+      }
+      if (q.includes("pedi") || q.includes("pie") || q.includes("acripie")) {
+        return {
+          texto: `Para tus pies tenemos Pedi Express ($250), Pedispa Deluxe ($380), Gelish en pies ($240) y Acrípie liso ($360) ✨`,
+          escalar: false,
+          sugeridos: CONFIG.servicios.filter(s => ["p1", "p2", "p3", "p4"].includes(s.id))
+        };
+      }
+      if (q.includes("ceja") || q.includes("laminado")) {
+        return {
+          texto: `En cejas manejamos Depilación de cejas ($150), Cejas 4K ($350) y Laminado de cejas ($400) ✨`,
+          escalar: false,
+          sugeridos: CONFIG.servicios.filter(s => ["c1", "c2", "c3"].includes(s.id))
+        };
+      }
+      if (q.includes("precio") || q.includes("costo") || q.includes("cuanto") || q.includes("catalogo")) {
+        return {
+          texto: `Te resumo nuestros costos base ✨:\n• Uñas: $250 a $430\n• Pedicure: $240 a $380\n• Cejas: $150 a $400\n• Pestañas: $420 a $800\n• Capilares: desde $550 (según largo)\n• Retiro: $120`,
+          escalar: false,
+          sugeridos: []
+        };
+      }
+      if (q.includes("horario") || q.includes("ubicacion") || q.includes("direccion") || q.includes("donde")) {
+        return {
+          texto: `📍 Estamos en ${CONFIG.ubicacion}\n⏰ Lunes a viernes 9:00 a.m. – 7:00 p.m., sábados 8:00 a.m. – 3:00 p.m. y domingos cerrado.`,
+          escalar: false,
+          sugeridos: []
+        };
+      }
+      return {
+        texto: `Esa duda prefiero que te la confirme Valeria personalmente para darte la info exacta 😊 Escríbenos al ${CONFIG.telefonoVisible}.`,
+        escalar: true,
+        sugeridos: []
+      };
+    }
+
+    async function enviarMensajeIA(e) {
+      e.preventDefault();
+      const input = document.getElementById("aiChatInput");
+      const btn = document.getElementById("aiChatSendBtn");
+      const msgTexto = input.value.trim();
+      const fotoActual = fotoIAPendiente;
+
+      if (!msgTexto && !fotoActual) return;
+
+      const mensajeVisible = msgTexto || "Analiza esta foto y recomiéndame qué servicio del catálogo necesito ✨";
+      agregarBurbujaIA(mensajeVisible, true, { fotoDataUrl: fotoActual ? fotoActual.dataUrl : "" });
+
+      input.value = "";
+      limpiarFotoIA();
+      btn.disabled = true;
+
+      const typing = mostrarEscribiendoIA(Boolean(fotoActual));
+
+      try {
+        const payload = {
+          action: "chatClienta",
+          mensaje: mensajeVisible,
+          systemPrompt: construirSystemPromptAurora()
+        };
+        if (fotoActual) {
+          payload.imageBase64 = fotoActual.base64;
+          payload.imageMimeType = fotoActual.mimeType;
+        }
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        typing.remove();
+
+        if (data && data.ok && data.respuesta) {
+          const escalar = data.respuesta.includes("229 133 5498") || data.respuesta.includes("5498");
+          const sugeridos = detectarServiciosEnTexto(data.respuesta);
+          agregarBurbujaIA(data.respuesta, false, {
+            escalarHumano: escalar,
+            consultaOrig: mensajeVisible,
+            serviciosSugeridos: sugeridos
+          });
+        } else if (fotoActual) {
+          console.error("Error Gemini Vision:", data);
+          const aviso = (data && data.code === "NO_API_KEY")
+            ? `Ahorita el escáner visual aún no tiene activa su clave de IA, pero puedes mandarle tu foto directo a Valeria por WhatsApp al ${CONFIG.telefonoVisible} 💖`
+            : `No pude escanear bien tu foto ahorita. Intenta de nuevo en unos segundos o mándasela directo a Valeria al ${CONFIG.telefonoVisible} 💖`;
+          agregarBurbujaIA(aviso, false, { escalarHumano: true, consultaOrig: mensajeVisible });
+        } else {
+          const fallback = generarRespuestaTextoLocal(msgTexto);
+          agregarBurbujaIA(fallback.texto, false, {
+            escalarHumano: fallback.escalar,
+            consultaOrig: mensajeVisible,
+            serviciosSugeridos: fallback.sugeridos
+          });
+        }
+      } catch (err) {
+        console.error("Error red IA:", err);
+        typing.remove();
+        if (fotoActual) {
+          agregarBurbujaIA(
+            `Hubo un problema de conexión al escanear tu foto. Mándasela directo a Valeria al ${CONFIG.telefonoVisible} y ahorita te ayudamos 💖`,
+            false,
+            { escalarHumano: true, consultaOrig: mensajeVisible }
+          );
+        } else {
+          const fallback = generarRespuestaTextoLocal(msgTexto);
+          agregarBurbujaIA(fallback.texto, false, {
+            escalarHumano: fallback.escalar,
+            consultaOrig: mensajeVisible,
+            serviciosSugeridos: fallback.sugeridos
+          });
+        }
+      } finally {
+        btn.disabled = false;
+        input.focus();
+      }
+    }
+
+    // =========================================================
+    // PANEL PRIVADO PARA VALERIA (CITAS + CERRAR DÍAS + VOZ)
+    // =========================================================
+    function abrirModalValeria() {
+      document.getElementById("valeriaModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+      if (adminPinActivo) mostrarDashboardValeria();
+      else setTimeout(() => document.getElementById("valeriaPinInput").focus(), 120);
+    }
+
+    function cerrarModalValeria() {
+      detenerVoz();
+      document.getElementById("valeriaModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    async function iniciarSesionValeria(e) {
+      e.preventDefault();
+      const pin = document.getElementById("valeriaPinInput").value.trim();
+      const errEl = document.getElementById("valeriaLoginError");
+      const btn = document.getElementById("btnValeriaLogin");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "validarPin", pin })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          adminPinActivo = pin;
+          document.getElementById("valeriaPinInput").value = "";
+          mostrarDashboardValeria();
+        } else {
+          errEl.textContent = "Contraseña incorrecta. Intenta de nuevo.";
+          errEl.classList.remove("hidden");
+        }
+      } catch {
+        errEl.textContent = "Error de conexión con Google Sheets. Intenta de nuevo.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar a mi agenda";
+      }
+    }
+
+    function mostrarDashboardValeria() {
+      document.getElementById("valeriaLoginView").classList.add("hidden");
+      document.getElementById("valeriaDashboardView").classList.remove("hidden");
+      cargarDatosAdmin();
+    }
+
+    function cerrarSesionValeria() {
+      detenerVoz();
+      adminPinActivo = "";
+      citasAdmin = [];
+      document.getElementById("valeriaDashboardView").classList.add("hidden");
+      document.getElementById("valeriaLoginView").classList.remove("hidden");
+    }
+
+    async function cargarDatosAdmin() {
+      const info = document.getElementById("adminSyncInfo");
+      info.textContent = "Actualizando desde Google Sheets...";
+      try {
+        const res = await fetch(`${API_URL}?pin=${encodeURIComponent(adminPinActivo)}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          citasAdmin = Array.isArray(data.citas) ? data.citas : [];
+          ocupadosSheets = Array.isArray(data.ocupados) ? data.ocupados : [];
+          diasBloqueadosSheets = Array.isArray(data.diasBloqueados) ? data.diasBloqueados : [];
+          const horaVer = new Intl.DateTimeFormat("es-MX", {
+            timeZone: ZONA_VERACRUZ,
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+          }).format(new Date());
+          info.textContent = `Actualizado ${horaVer} (Hora Veracruz)`;
+          actualizarContadoresValeria();
+          renderTabValeria();
+          generarFechas();
+        }
+      } catch {
+        info.textContent = "No se pudo actualizar. Revisa tu conexión.";
+      }
+    }
+
+    function obtenerCitasDeFecha(fechaIso) {
+      return citasAdmin
+        .filter(c => c.fecha === fechaIso)
+        .sort((a, b) => horaAMinutos(a.hora) - horaAMinutos(b.hora));
+    }
+
+    function actualizarContadoresValeria() {
+      const hoy = obtenerHoyISO();
+      const citasHoy = obtenerCitasDeFecha(hoy).filter(c => c.estado !== "Cancelada");
+      const proximas = citasAdmin.filter(c => c.fecha > hoy && c.estado !== "Cancelada");
+      document.getElementById("countHoy").textContent = citasHoy.length;
+      document.getElementById("countProximas").textContent = proximas.length;
+    }
+
+    function cambiarTabValeria(tab) {
+      tabValeriaActual = tab;
+      ["hoy", "proximas", "bloquear"].forEach(t => {
+        const el = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
+        el.className = t === tab
+          ? "px-3.5 py-2 rounded-t-xl text-xs font-extrabold border-b-2 border-aurora-rose text-aurora-wine shrink-0"
+          : "px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-aurora-wine shrink-0";
+      });
+      renderTabValeria();
+    }
+
+    function enviarRecordatorioWhatsAppClienta(telefono, nombre, fecha, hora, servicios) {
+      const limpio = String(telefono || "").replace(/\D/g, "");
+      if (limpio.length < 10) {
+        showToast("Esta cita no tiene un número de WhatsApp válido");
+        return;
+      }
+      const numero = limpio.length === 10 ? "52" + limpio : limpio;
+      const msg = `¡Hola ${nombre}! 💖 Te recordamos tu cita en *Aurora Beauty Bar*:\n📅 *Día:* ${fecha}\n⏰ *Hora:* ${hora}\n✨ *Servicio:* ${servicios}\n📍 *Dirección:* ${CONFIG.ubicacion}\n\n¡Te esperamos hermosa! Si necesitas algún cambio avísanos por aquí 😊`;
+      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderTabValeria() {
+      const box = document.getElementById("valeriaTabContent");
+      const hoy = obtenerHoyISO();
+
+      if (tabValeriaActual === "hoy") {
+        const lista = obtenerCitasDeFecha(hoy);
+        if (lista.length === 0) {
+          box.innerHTML = `
+            <div class="bg-white border border-rose-100 rounded-2xl p-6 text-center space-y-1">
+              <p class="text-2xl">✨</p>
+              <p class="text-sm font-extrabold text-aurora-ink">Sin citas para hoy (${hoy})</p>
+              <p class="text-xs text-stone-500">Cuando una clienta agende, aparecerá aquí automáticamente.</p>
+            </div>
+          `;
+          return;
+        }
+        box.innerHTML = lista.map(c => crearCardCitaAdmin(c)).join("");
+        lucide.createIcons();
+        return;
+      }
+
+      if (tabValeriaActual === "proximas") {
+        const lista = citasAdmin
+          .filter(c => c.fecha > hoy)
+          .sort((a, b) => a.fecha.localeCompare(b.fecha) || horaAMinutos(a.hora) - horaAMinutos(b.hora));
+        if (lista.length === 0) {
+          box.innerHTML = `
+            <div class="bg-white border border-rose-100 rounded-2xl p-6 text-center space-y-1">
+              <p class="text-2xl">📅</p>
+              <p class="text-sm font-extrabold text-aurora-ink">No hay próximas citas registradas</p>
+            </div>
+          `;
+          return;
+        }
+        box.innerHTML = lista.map(c => crearCardCitaAdmin(c, true)).join("");
+        lucide.createIcons();
+        return;
+      }
+
+      if (tabValeriaActual === "bloquear") {
+        const diasSemana = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        const meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+        const hoyCerrado = diasBloqueadosSheets.includes(hoy);
+        let cards = "";
+
+        for (let i = 0; i < 28; i++) {
+          const fv = obtenerFechaVeracruz(i);
+          if (fv.dayOfWeek === 0) continue;
+          const iso = fv.iso;
+          const bloq = diasBloqueadosSheets.includes(iso);
+
+          cards += `
+            <button type="button" onclick="toggleBloqueoDiaAdmin('${iso}')"
+              class="p-3 rounded-2xl border text-left transition flex items-center justify-between gap-2 ${
+                bloq ? "bg-red-50 border-red-300 text-red-800" : "bg-white border-rose-100 hover:border-aurora-hot text-aurora-ink"
+              }">
+              <div>
+                <p class="text-[10px] font-bold uppercase opacity-70">${i === 0 ? "Hoy" : diasSemana[fv.dayOfWeek]}</p>
+                <p class="text-xs font-extrabold">${fv.diaNum} ${meses[fv.mesIdx]}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${bloq ? "bg-red-200 text-red-900" : "bg-emerald-100 text-emerald-800"}">
+                ${bloq ? "Cerrado" : "Abierto"}
+              </span>
+            </button>
+          `;
+        }
+
+        box.innerHTML = `
+          <div class="bg-white border border-rose-100 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-aurora-ink">Cerrar un día específico</p>
+                <p class="text-[11px] text-stone-500">Nadie podrá agendar citas en los días cerrados.</p>
+              </div>
+              <button type="button" onclick="toggleBloqueoDiaAdmin('${hoy}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                  hoyCerrado ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-red-600 hover:bg-red-700 text-white"
+                }">
+                ${hoyCerrado ? "✓ Volver a abrir hoy" : "✕ Cerrar hoy"}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1 border-t border-rose-50">
+              <input type="date" id="customCloseDateInput" min="${hoy}"
+                class="flex-1 bg-aurora-cream border border-rose-200 rounded-xl px-3 py-2 text-xs font-bold outline-none" />
+              <button type="button" onclick="cerrarFechaPersonalizadaAdmin()"
+                class="px-3.5 py-2 rounded-xl bg-aurora-wine hover:bg-aurora-roseDark text-white text-xs font-extrabold shrink-0 transition">
+                Cerrar / Abrir fecha
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs font-bold text-stone-600">O toca cualquier día de las próximas 4 semanas:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${cards}</div>
+        `;
+      }
+    }
+
+    function cerrarFechaPersonalizadaAdmin() {
+      const val = document.getElementById("customCloseDateInput")?.value;
+      if (!val) {
+        showToast("Elige primero una fecha del calendario");
+        return;
+      }
+      toggleBloqueoDiaAdmin(val);
+    }
+
+    function crearCardCitaAdmin(c, mostrarFecha = false) {
+      const badgeStyles = {
+        "Pendiente": "bg-amber-100 text-amber-800",
+        "Confirmada": "bg-emerald-100 text-emerald-800",
+        "Completada": "bg-sky-100 text-sky-800",
+        "Cancelada": "bg-stone-200 text-stone-500 line-through"
+      };
+      const cls = badgeStyles[c.estado] || "bg-rose-100 text-aurora-wine";
+
+      return `
+        <div class="bg-white border border-rose-100 rounded-2xl p-4 shadow-xs space-y-2.5 ${c.estado === "Cancelada" ? "opacity-65" : ""}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-extrabold text-aurora-hot price-num">${mostrarFecha ? `${c.fecha} • ` : ""}${c.hora}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${cls}">${c.estado}</span>
+              </div>
+              <h5 class="font-extrabold text-sm text-aurora-ink mt-0.5 truncate">${escapeHTML(c.clienta)}</h5>
+              <p class="text-xs text-stone-600 mt-0.5">${escapeHTML(c.servicios)}</p>
+            </div>
+            <span class="font-extrabold text-sm text-aurora-ink price-num shrink-0">${formatMXN(c.total)}</span>
+          </div>
+
+          <div class="text-[11px] text-stone-500 flex flex-wrap gap-x-4 gap-y-1">
+            ${c.telefono ? `<span>📱 ${escapeHTML(c.telefono)}</span>` : ""}
+            ${c.retiro ? `<span>💅 ${escapeHTML(c.retiro)}</span>` : ""}
+            ${c.notas ? `<span>📝 ${escapeHTML(c.notas)}</span>` : ""}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-1 border-t border-rose-50">
+            <button type="button" onclick="cambiarEstadoCitaAdmin('${c.id}', 'Confirmada')"
+              class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">✓ Confirmar</button>
+            <button type="button" onclick="cambiarEstadoCitaAdmin('${c.id}', 'Completada')"
+              class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold transition">★ Completar</button>
+            <button type="button" onclick="cambiarEstadoCitaAdmin('${c.id}', 'Cancelada')"
+              class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold transition">✕ Cancelar y liberar</button>
+            ${c.telefono && c.estado !== "Cancelada" ? `
+              <button type="button" onclick='enviarRecordatorioWhatsAppClienta(${JSON.stringify(c.telefono)}, ${JSON.stringify(c.clienta)}, ${JSON.stringify(c.fecha)}, ${JSON.stringify(c.hora)}, ${JSON.stringify(c.servicios)})'
+                class="px-2.5 py-1.5 rounded-lg bg-aurora-blush hover:bg-rose-100 text-aurora-wine text-[11px] font-bold transition">🔔 Recordar por WhatsApp</button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    async function cambiarEstadoCitaAdmin(id, nuevoEstado) {
+      showToast(`Actualizando cita a ${nuevoEstado}...`);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "actualizarEstadoCita", pin: adminPinActivo, id, estado: nuevoEstado })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast(`✓ Cita marcada como ${nuevoEstado}`);
+          await cargarDatosAdmin();
+        } else {
+          showToast(data.error || "No se pudo actualizar");
+        }
+      } catch {
+        showToast("Error de conexión al actualizar cita");
+      }
+    }
+
+    async function toggleBloqueoDiaAdmin(fechaIso) {
+      showToast("Actualizando día...");
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "toggleDiaBloqueado", pin: adminPinActivo, fecha: fechaIso, motivo: "Cerrado por Valeria" })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast(data.bloqueado ? `✓ Día ${fechaIso} cerrado` : `✓ Día ${fechaIso} abierto nuevamente`);
+          await cargarDatosAdmin();
+        }
+      } catch {
+        showToast("No se pudo actualizar el día");
+      }
+    }
+
+    // =========================================================
+    // ASISTENTE DE VOZ PARA VALERIA
+    // =========================================================
+    function toggleSilenciarVoz() {
+      vozSilenciada = !vozSilenciada;
+      if (vozSilenciada && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("muteLabel").textContent = vozSilenciada ? "Silenciado" : "Voz activa";
+      document.getElementById("btnMuteVoice").querySelector("i").setAttribute("data-lucide", vozSilenciada ? "volume-x" : "volume-2");
+      lucide.createIcons();
+    }
+
+    function detenerVoz() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (reconocimientoVoz && escuchandoVoz) { try { reconocimientoVoz.stop(); } catch {} }
+      escuchandoVoz = false;
+      const btn = document.getElementById("btnMicValeria");
+      if (btn) btn.classList.remove("mic-listening");
+    }
+
+    function hablarValeria(texto) {
+      document.getElementById("voiceResponseText").textContent = texto;
+      if (vozSilenciada || !("speechSynthesis" in window)) return;
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+      const utter = new SpeechSynthesisUtterance(texto);
+      utter.lang = "es-MX";
+      utter.rate = 1.0;
+      utter.pitch = 1.03;
+
+      const voces = window.speechSynthesis.getVoices();
+      const vozEs = voces.find(v => /es-MX/i.test(v.lang)) || voces.find(v => /^es/i.test(v.lang));
+      if (vozEs) utter.voice = vozEs;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function activarVozValeria() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        hablarValeria("Tu navegador no permite micrófono en vivo, pero puedes tocar cualquiera de los botones rápidos de abajo.");
+        return;
+      }
+      if (escuchandoVoz && reconocimientoVoz) {
+        reconocimientoVoz.stop();
+        return;
+      }
+
+      reconocimientoVoz = new SpeechRec();
+      reconocimientoVoz.lang = "es-MX";
+      reconocimientoVoz.interimResults = false;
+      reconocimientoVoz.maxAlternatives = 1;
+
+      const btn = document.getElementById("btnMicValeria");
+      const pill = document.getElementById("voiceStatusPill");
+
+      reconocimientoVoz.onstart = () => {
+        escuchandoVoz = true;
+        btn.classList.add("mic-listening");
+        pill.textContent = "Escuchando...";
+        document.getElementById("voiceResponseText").textContent = "Te escucho, Valeria... pregunta por tus citas de hoy, mañana o el total del día.";
+      };
+      reconocimientoVoz.onresult = (event) => procesarComandoVozValeria(event.results[0][0].transcript);
+      reconocimientoVoz.onerror = () => {
+        pill.textContent = "Sin audio";
+        document.getElementById("voiceResponseText").textContent = "No alcancé a escucharte bien. Toca el micrófono o usa un botón rápido.";
+      };
+      reconocimientoVoz.onend = () => {
+        escuchandoVoz = false;
+        btn.classList.remove("mic-listening");
+        pill.textContent = "Listo";
+      };
+
+      try { reconocimientoVoz.start(); }
+      catch { showToast("Permite el uso del micrófono para hablar"); }
+    }
+
+    function formatearHoraParaVoz(horaStr) {
+      return String(horaStr || "").replace(":00", "").replace(/AM/i, "de la mañana").replace(/PM/i, "de la tarde");
+    }
+
+    async function procesarComandoVozValeria(textoDicho) {
+      if (adminPinActivo) {
+        await cargarDatosAdmin();
+      }
+
+      const q = normalizarTexto(textoDicho);
+      const hoy = obtenerHoyISO();
+      const manana = obtenerMananaISO();
+
+      if (q.includes("cuanto") || q.includes("dinero") || q.includes("venta") || q.includes("ingreso") || q.includes("total") || q.includes("estimado")) {
+        const activasHoy = obtenerCitasDeFecha(hoy).filter(c => c.estado !== "Cancelada");
+        if (activasHoy.length === 0) {
+          hablarValeria("Hoy todavía no tienes citas agendadas, así que llevas cero pesos estimados.");
+          return;
+        }
+        const suma = activasHoy.reduce((acc, c) => acc + Number(c.total || 0), 0);
+        hablarValeria(`Hoy tienes ${activasHoy.length} ${activasHoy.length === 1 ? "cita" : "citas"} agendadas con un total estimado de ${suma} pesos.`);
+        return;
+      }
+
+      if (q.includes("manana")) {
+        cambiarTabValeria("proximas");
+        const citasManana = obtenerCitasDeFecha(manana).filter(c => c.estado !== "Cancelada");
+        if (citasManana.length === 0) {
+          hablarValeria("Para mañana no tienes citas agendadas todavía, tienes el día libre.");
+          return;
+        }
+        const detalle = citasManana.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}`).join("; ");
+        hablarValeria(`Mañana tienes ${citasManana.length} ${citasManana.length === 1 ? "cita" : "citas"} agendadas: ${detalle}.`);
+        return;
+      }
+
+      if (q.includes("hoy") || q.includes("cita") || q.includes("agenda") || q.includes("tengo") || q.includes("tiene") || q.includes("hay")) {
+        cambiarTabValeria("hoy");
+        const citasHoy = obtenerCitasDeFecha(hoy).filter(c => c.estado !== "Cancelada");
+        const proximas = citasAdmin.filter(c => c.fecha > hoy && c.estado !== "Cancelada");
+
+        if (citasHoy.length === 0) {
+          if (proximas.length > 0) {
+            hablarValeria(`Hoy no tienes citas agendadas, tienes el día libre. En los próximos días tienes ${proximas.length} ${proximas.length === 1 ? "cita" : "citas"} registradas.`);
+          } else {
+            hablarValeria("Hoy no tienes citas agendadas todavía, tienes el día libre.");
+          }
+          return;
+        }
+        const detalle = citasHoy.map(c => `a las ${formatearHoraParaVoz(c.hora)} con ${c.clienta} para ${c.servicios}`).join("; ");
+        hablarValeria(`Hoy tienes ${citasHoy.length} ${citasHoy.length === 1 ? "cita" : "citas"} agendadas: ${detalle}.`);
+        return;
+      }
+
+      hablarValeria(`Escuché "${textoDicho}". Pregúntame: qué citas tengo hoy, qué citas tengo mañana o cuánto llevo estimado hoy.`);
+    }
+
+    // =========================================================
+    // SCROLL REVEAL Y TOAST
+    // =========================================================
+    function initScrollReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    // =========================================================
+    // INICIALIZACIÓN
+    // =========================================================
+    initIdentidadVisual();
+    renderQuickCategories();
+    renderGaleria();
+    renderCategorias();
+    renderServicios();
+    renderFAQs();
+    generarFechas();
+    actualizarPase();
+    initScrollReveal();
+    lucide.createIcons();
+    cargarDisponibilidadSheets();
+  </script>
+</body>
+</html>
